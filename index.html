@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    =====================================================================
+    MavyStar Official — Página oficial de la modelo MavyStar (pre-landing)
+    ---------------------------------------------------------------------
+    - Sitio estático: index.html + styles.css + script.js (sin frameworks).
+    - Todo el contenido editable (nombre, bio, tags, horario, enlace de
+      afiliado) vive en el bloque CONFIG al inicio de script.js.
+    - Las fotos van en /assets/ con los nombres que se usan abajo.
+    =====================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MavyStar — Official Model Page</title>
+  <meta name="description" content="MavyStar's official page: schedule, photos and a direct link to her official room on Stripchat. 18+ only.">
+  <meta name="theme-color" content="#0B0B0F">
+
+  <!-- Etiqueta RTA (Restricted To Adults): permite que los filtros parentales
+       identifiquen el sitio como contenido para adultos. Buena práctica en sitios +18. -->
+  <meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
+
+  <!-- Tipografía Inter desde Google Fonts (preconnect para que cargue más rápido) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+
+  <!-- =================================================================
+       1. AGE GATE (+18)
+       Se muestra al cargar. script.js lo oculta si el visitante ya
+       confirmó en esta sesión (sessionStorage).
+       ================================================================= -->
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+    <div class="age-gate__card">
+      <div class="age-gate__badge">18+</div>
+      <h2 id="age-gate-title">Adults Only</h2>
+      <p>This website promotes adult live entertainment. You must be at least 18 years old (or the age of majority where you live) to enter.</p>
+      <div class="age-gate__actions">
+        <button id="age-enter" class="btn btn-primary" type="button">I am 18 or older — Enter</button>
+        <button id="age-exit" class="btn btn-ghost" type="button">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       2. HEADER
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./" class="logo" aria-label="MavyStar home">
+        <!-- Logo SVG inline: estrella (por "Star") con punto rojo de transmisión al centro -->
+        <svg class="logo__icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="16.0,3.8 19.3,12.3 28.4,12.8 21.3,18.5 23.6,27.3 16.0,22.4 8.4,27.3 10.7,18.5 3.6,12.8 12.7,12.3"
+                   fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="16" cy="17" r="3.6" fill="#E11D48"/>
+        </svg>
+        <span class="logo__text">Mavy<span class="logo__accent">Star</span></span>
+      </a>
+      <span class="header-badge">Official Model Page</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         3. PERFIL PRINCIPAL (hero)
+         Textos rellenados desde MODEL en script.js.
+         ================================================================= -->
+    <section class="profile container" aria-labelledby="model-name">
+      <figure class="photo-frame photo-frame--featured" data-missing="assets/featured-model.jpg">
+        <img src="assets/featured-model.jpg" alt="" width="800" height="1000" fetchpriority="high" data-model-photo>
+      </figure>
+
+      <div class="profile__info">
+        <p class="eyebrow">Official Model Page • Interactive HD Room</p>
+        <h1 id="model-name" class="profile__name" data-bind="name">MavyStar</h1>
+        <p class="profile__tagline" data-bind="tagline"></p>
+
+        <!-- Etiquetas de estilo (se generan desde MODEL.tags) -->
+        <ul class="tags" id="model-tags" aria-label="Style tags"></ul>
+
+        <!-- Datos rápidos: idiomas y plataforma -->
+        <dl class="facts">
+          <div class="facts__item">
+            <dt>Languages</dt>
+            <dd data-bind="languages"></dd>
+          </div>
+          <div class="facts__item">
+            <dt>Platform</dt>
+            <dd>Stripchat (official room)</dd>
+          </div>
+        </dl>
+
+        <!-- Contenedor reservado para el widget OFICIAL de estado de Stripcash.
+             Está oculto hasta que se integre (ver instrucciones en script.js).
+             Nunca poner aquí un "LIVE" fijo: solo el estado real del widget. -->
+        <div id="status-widget" class="status-widget" hidden aria-live="polite"></div>
+
+        <a href="#" class="btn btn-primary btn-lg" data-affiliate-link>Visit Official Room on Stripchat →</a>
+        <p class="cta-note">Free to watch public shows. Opens stripchat.com in a new tab.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. BIO
+         ================================================================= -->
+    <section class="section container" aria-labelledby="about-title">
+      <div class="card">
+        <h2 id="about-title" class="section__title">About Me</h2>
+        <p class="bio" data-bind="bio"></p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. HORARIO
+         Se genera desde SCHEDULE (en UTC) y se muestra en ET, UTC y en la
+         hora local del visitante.
+         ================================================================= -->
+    <section class="section container" aria-labelledby="schedule-title">
+      <h2 id="schedule-title" class="section__title">Usual Streaming Schedule</h2>
+      <p class="section__lead">Times may vary. Your local time is calculated automatically.</p>
+      <div class="schedule" role="table" aria-label="Weekly schedule">
+        <div class="schedule__row schedule__row--head" role="row">
+          <span role="columnheader">Day</span>
+          <span role="columnheader">New York (ET)</span>
+          <span role="columnheader">UTC</span>
+          <span role="columnheader">Your time</span>
+        </div>
+        <div id="schedule-body"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. GALERÍA (3 fotos promocionales aprobadas por ella)
+         ================================================================= -->
+    <section class="section container" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="section__title">Gallery</h2>
+      <div class="gallery">
+        <figure class="photo-frame" data-missing="assets/gallery-1.jpg">
+          <img src="assets/gallery-1.jpg" alt="" width="600" height="800" loading="lazy" data-model-photo>
+        </figure>
+        <figure class="photo-frame" data-missing="assets/gallery-2.jpg">
+          <img src="assets/gallery-2.jpg" alt="" width="600" height="800" loading="lazy" data-model-photo>
+        </figure>
+        <figure class="photo-frame" data-missing="assets/gallery-3.jpg">
+          <img src="assets/gallery-3.jpg" alt="" width="600" height="800" loading="lazy" data-model-photo>
+        </figure>
+      </div>
+      <a href="#" class="btn btn-primary btn-lg btn-center" data-affiliate-link>Visit Official Room on Stripchat →</a>
+    </section>
+
+    <!-- =================================================================
+         7. HOW IT WORKS (3 pasos)
+         ================================================================= -->
+    <section class="section container" aria-labelledby="how-title">
+      <h2 id="how-title" class="section__title">How It Works</h2>
+      <ol class="steps">
+        <li class="step card">
+          <span class="step__num">1</span>
+          <h3>Open her room</h3>
+          <p>Public shows are free to watch. A free account lets you chat. No credit card required.</p>
+        </li>
+        <li class="step card">
+          <span class="step__num">2</span>
+          <h3>Interactive live chat</h3>
+          <p>When she is online, chat with her in real time in HD.</p>
+        </li>
+        <li class="step card">
+          <span class="step__num">3</span>
+          <h3>Tips &amp; private shows</h3>
+          <p>Optional: Stripchat's token system lets you tip or request private sessions.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       8. FOOTER (cumplimiento)
+       Sin aviso 2257: este sitio no produce contenido explícito ni custodia
+       registros. Solo +18, divulgación de afiliado y términos.
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer__adult"><strong>18+ Adults Only.</strong> This website is intended for adults of legal age in their jurisdiction.</p>
+      <p><strong>Affiliate Disclosure:</strong> This is a promotional page for <span data-bind="name">MavyStar</span>. Links on this page take you to her official room on Stripchat through an affiliate program, and we may earn a commission when you sign up or make purchases there. Stripchat is an independent third-party platform with its own terms and privacy policy.</p>
+      <nav class="footer__links" aria-label="Legal">
+        <button type="button" class="link-btn" data-open-dialog="privacy-dialog">Privacy Policy</button>
+        <span aria-hidden="true">•</span>
+        <button type="button" class="link-btn" data-open-dialog="terms-dialog">Terms of Use</button>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> MavyStar Official</p>
+    </div>
+  </footer>
+
+  <!-- Barra CTA fija en móvil (aparece al hacer scroll, ver script.js) -->
+  <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
+    <a href="#" class="btn btn-primary" data-affiliate-link tabindex="-1">Visit Official Room →</a>
+  </div>
+
+  <!-- =================================================================
+       MODALES LEGALES (<dialog> nativo)
+       ================================================================= -->
+  <dialog id="privacy-dialog" class="legal-dialog" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy Policy</h2>
+    <p>This site does not ask for, collect or store personal information. It does not use cookies or analytics.</p>
+    <p>Your browser saves only your 18+ confirmation (session storage), which is deleted when you close the tab.</p>
+    <p>If you arrived from an ad, campaign parameters in the address bar (such as utm_source) are added to outbound links so we can tell which campaign brought you. They don't identify you personally.</p>
+    <p>Once you click through to Stripchat, Stripchat's own privacy policy applies.</p>
+    <form method="dialog"><button class="btn btn-ghost" type="submit">Close</button></form>
+  </dialog>
+
+  <dialog id="terms-dialog" class="legal-dialog" aria-labelledby="terms-title">
+    <h2 id="terms-title">Terms of Use</h2>
+    <p>By using this site you confirm you are at least 18 years old (or the age of majority where you live) and that viewing adult-oriented content is legal for you.</p>
+    <p>This page is for promotion only and hosts no live streams. All live content is provided by Stripchat under its own terms.</p>
+    <p>Schedules are shown for reference and may change without notice. All images are published with the model's permission and may not be copied or reused.</p>
+    <form method="dialog"><button class="btn btn-ghost" type="submit">Close</button></form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
