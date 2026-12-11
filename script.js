@@ -31,8 +31,8 @@ const SUBID_PARAM = "subId";
 /** Perfil de la modelo. Todo esto se muestra en la página. */
 const MODEL = {
   name: "MavyStar",                   // nombre artístico tal cual en Stripchat
-  tagline: "Short one-line intro goes here.",
-  bio: "Write her bio here, in her own words.\nKeep it friendly and short: who she is, what her room is like, what fans enjoy.",
+  tagline: "Your favorite Latina next door — come say hi in my room!",
+  bio: "Hey, I’m MavyStar! I’m a playful Latina who loves good music, late-night chats, and genuine connections. My room is all about fun energy, dancing, and teasing smiles—whether you speak English or Spanish, come hang out and make my stream even better.",
   tags: ["Latina", "HD", "Interactive Chat"],
   languages: ["English", "Spanish"],
 };
