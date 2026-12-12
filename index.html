@@ -425,7 +425,16 @@ details.otras summary::-webkit-details-marker{ display:none; }
 .fondos .f-rojo{ background-image:url(media/fondo-rojo.jpg); }
 .fondos .f-fiesta{ background-image:url(media/fondo-fiesta.jpg); }
 .fondos .f-editorial{ background-image:url(media/fondo-editorial.jpg); }
-@media (orientation:landscape){ .fondos .f-tropical{ background-image:url(media/fondo-tropical-pc.jpg); } }
+/* Pantallas horizontales (computador): cada fondo tiene su versión 16:9 */
+@media (orientation:landscape){
+  .fondos .f-tropical{ background-image:url(media/fondo-tropical-pc.jpg); }
+  .fondos .f-dia{ background-image:url(media/fondo-dia-pc.jpg); }
+  .fondos .f-glam{ background-image:url(media/fondo-glam-pc.jpg); }
+  .fondos .f-noche{ background-image:url(media/fondo-noche-pc.jpg); }
+  .fondos .f-rojo{ background-image:url(media/fondo-rojo-pc.jpg); }
+  .fondos .f-fiesta{ background-image:url(media/fondo-fiesta-pc.jpg); }
+  .fondos .f-editorial{ background-image:url(media/fondo-editorial-pc.jpg); }
+}
 html[data-modo="tropical"] .f-tropical, html[data-modo="dia"] .f-dia, html[data-modo="glam"] .f-glam,
 html[data-modo="noche"] .f-noche, html[data-modo="rojo"] .f-rojo, html[data-modo="fiesta"] .f-fiesta,
 html[data-modo="editorial"] .f-editorial{ opacity:1; }
