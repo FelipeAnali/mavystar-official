@@ -413,6 +413,23 @@ details.otras summary::-webkit-details-marker{ display:none; }
 @property --giro { syntax:'<angle>'; inherits:false; initial-value:0deg; }
 .wrap{ position:relative; z-index:1; }                     /* el contenido va encima de los destellos */
 
+/* Fondos de la marca (hechos a medida, en alta resolución): uno por sesión, con el centro limpio
+   para que el logo, las fotos y los textos resalten. Aparecen y se desvanecen con cada modo. */
+.fondos{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.fondos i{ position:absolute; inset:0; opacity:0; transition:opacity .9s ease;
+  background-position:center; background-size:cover; background-repeat:no-repeat; }
+.fondos .f-tropical{ background-image:url(media/fondo-tropical.jpg); }
+.fondos .f-dia{ background-image:url(media/fondo-dia.jpg); }
+.fondos .f-glam{ background-image:url(media/fondo-glam.jpg); }
+.fondos .f-noche{ background-image:url(media/fondo-noche.jpg); }
+.fondos .f-rojo{ background-image:url(media/fondo-rojo.jpg); }
+.fondos .f-fiesta{ background-image:url(media/fondo-fiesta.jpg); }
+.fondos .f-editorial{ background-image:url(media/fondo-editorial.jpg); }
+@media (orientation:landscape){ .fondos .f-tropical{ background-image:url(media/fondo-tropical-pc.jpg); } }
+html[data-modo="tropical"] .f-tropical, html[data-modo="dia"] .f-dia, html[data-modo="glam"] .f-glam,
+html[data-modo="noche"] .f-noche, html[data-modo="rojo"] .f-rojo, html[data-modo="fiesta"] .f-fiesta,
+html[data-modo="editorial"] .f-editorial{ opacity:1; }
+
 /* Destellos ✦ que flotan y titilan en el fondo, con el color de la estrella de cada modo */
 .destellos{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
 .destellos i{ position:absolute; left:var(--x); top:var(--y); font-size:var(--t); font-style:normal; line-height:1; color:var(--lg3);
@@ -487,6 +504,8 @@ details.otras summary::-webkit-details-marker{ display:none; }
     <button class="btn-no" id="edad-no">Leave</button>
   </div>
 </div>
+
+<div class="fondos" aria-hidden="true"><i class="f-tropical"></i><i class="f-dia"></i><i class="f-glam"></i><i class="f-noche"></i><i class="f-rojo"></i><i class="f-fiesta"></i><i class="f-editorial"></i></div>
 
 <main class="wrap layout">
 
