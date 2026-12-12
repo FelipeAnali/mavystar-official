@@ -413,29 +413,6 @@ details.otras summary::-webkit-details-marker{ display:none; }
 @property --giro { syntax:'<angle>'; inherits:false; initial-value:0deg; }
 .wrap{ position:relative; z-index:1; }                     /* el contenido va encima de los destellos */
 
-/* Fondos de la marca: una textura por sesión que aparece y se desvanece con cada modo.
-   En los modos claros se "multiplica" (solo deja la sombra); en los oscuros se suma como luz. */
-.fondos{ position:fixed; inset:0; z-index:0; pointer-events:none; }
-.fondos i{ position:absolute; inset:0; opacity:0; transition:opacity .9s ease; background-position:center; background-size:cover; background-repeat:no-repeat; }
-.fondos .f-tropical{ background-image:url(media/fondo-tropical.jpg); mix-blend-mode:multiply; }
-.fondos .f-dia{ background-image:url(media/fondo-dia.jpg); mix-blend-mode:multiply; }
-.fondos .f-editorial{ background-image:url(media/fondo-editorial.jpg); mix-blend-mode:multiply; }
-.fondos .f-glam{ background-image:url(media/fondo-glam.jpg); mix-blend-mode:screen; }
-.fondos .f-noche{ background:url(media/fondo-noche.jpg) center/420px repeat; mix-blend-mode:screen; }
-.fondos .f-rojo{ background-image:url(media/fondo-rojo.jpg); }
-.fondos .f-fiesta{ background-image:url(media/fondo-fiesta.jpg); mix-blend-mode:screen; }
-html[data-modo="tropical"] .f-tropical{ opacity:.55; }
-html[data-modo="dia"] .f-dia{ opacity:.35; }
-html[data-modo="editorial"] .f-editorial{ opacity:.18; }
-html[data-modo="glam"] .f-glam{ opacity:.55; }
-html[data-modo="noche"] .f-noche{ opacity:.35; }
-html[data-modo="rojo"] .f-rojo{ opacity:.22; }
-html[data-modo="fiesta"] .f-fiesta{ opacity:.5; }
-/* Celular vertical: se muestra el lado derecho de la foto, donde las palmas llenan la pantalla */
-@media (orientation:portrait){
-  .fondos .f-tropical{ background-position:80% center; background-size:auto 100%; }
-}
-
 /* Destellos ✦ que flotan y titilan en el fondo, con el color de la estrella de cada modo */
 .destellos{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
 .destellos i{ position:absolute; left:var(--x); top:var(--y); font-size:var(--t); font-style:normal; line-height:1; color:var(--lg3);
@@ -510,8 +487,6 @@ html[data-modo="fiesta"] .f-fiesta{ opacity:.5; }
     <button class="btn-no" id="edad-no">Leave</button>
   </div>
 </div>
-
-<div class="fondos" aria-hidden="true"><i class="f-tropical"></i><i class="f-dia"></i><i class="f-glam"></i><i class="f-noche"></i><i class="f-rojo"></i><i class="f-fiesta"></i><i class="f-editorial"></i></div>
 
 <main class="wrap layout">
 
