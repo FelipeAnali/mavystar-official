@@ -1,226 +1,1187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-modo="tropical">
 <head>
-  <!--
-    =====================================================================
-    MavyStar Official — Página oficial de la modelo MavyStar (pre-landing)
-    ---------------------------------------------------------------------
-    - Sitio estático: index.html + styles.css + script.js (sin frameworks).
-    - Todo el contenido editable (nombre, bio, tags, horario, enlace de
-      afiliado) vive en el bloque CONFIG al inicio de script.js.
-    - Las fotos van en /assets/ con los nombres que se usan abajo.
-    =====================================================================
-  -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MavyStar — Official Model Page</title>
-  <meta name="description" content="MavyStar's official page: schedule, photos and a direct link to her official room on Stripchat. 18+ only.">
-  <meta name="theme-color" content="#0B0B0F">
+<meta charset="utf-8">
+<!-- viewport-fit=cover: la página ocupa toda la pantalla del iPhone, incluida la zona del notch -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Color de la barra de estado del celular; el script lo cambia con cada modo -->
+<meta name="theme-color" content="#FFF1E3">
+<!-- noindex: la página vive de los anuncios, no de Google. Se puede quitar si algún día se quiere aparecer en buscadores -->
+<meta name="robots" content="noindex">
+<title>MavyStar — Always me</title>
+<!-- Tipografías del manual: Playfair Display (títulos), DM Sans (texto), Allura (su firma) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500&display=swap">
+<style>
+/* =====================================================================
+   MavyStar · Página oficial — FASE 1 (prueba estática)
+   Basada en el Manual de marca: Tropical es la cara principal y la página
+   cambia de colores según la sesión de fotos que se esté viendo.
+   Regla de negocio: Stripchat es la protagonista. Las demás salas existen,
+   pero quedan escondidas al pie (para no llevar a quien gasta a sitios más baratos).
+   ===================================================================== */
 
-  <!-- Etiqueta RTA (Restricted To Adults): permite que los filtros parentales
-       identifiquen el sitio como contenido para adultos. Buena práctica en sitios +18. -->
-  <meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
+/* ---------- 1. Colores animables ----------
+   @property registra cada color para que el navegador haga una transición
+   suave cuando la página pasa de un modo a otro. */
+@property --bg     { syntax:'<color>'; inherits:true; initial-value:#FFF1E3; }
+@property --glow   { syntax:'<color>'; inherits:true; initial-value:#FFD3B0; }
+@property --ink    { syntax:'<color>'; inherits:true; initial-value:#4A1F1A; }
+@property --sub    { syntax:'<color>'; inherits:true; initial-value:#7A4A3A; }
+@property --accent { syntax:'<color>'; inherits:true; initial-value:#F2547D; }
+@property --b1     { syntax:'<color>'; inherits:true; initial-value:#FF8A3D; }
+@property --b2     { syntax:'<color>'; inherits:true; initial-value:#F2547D; }
+@property --card   { syntax:'<color>'; inherits:true; initial-value:rgba(255,255,255,.78); }
+@property --line   { syntax:'<color>'; inherits:true; initial-value:rgba(255,138,61,.22); }
+@property --lg1    { syntax:'<color>'; inherits:true; initial-value:#F2547D; }
+@property --lg2    { syntax:'<color>'; inherits:true; initial-value:#4A1F1A; }
+@property --lg3    { syntax:'<color>'; inherits:true; initial-value:#FFC93C; }
+@property --lg4    { syntax:'<color>'; inherits:true; initial-value:#FF8A3D; }
 
-  <!-- Tipografía Inter desde Google Fonts (preconnect para que cargue más rápido) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+/* ---------- 2. Los modos del manual ----------
+   data-modo va en <html> y lo cambia el script según la sesión en pantalla.
+   bg=fondo · glow=brillo de arriba · ink=texto · sub=texto suave · accent=acento
+   b1/b2=degradado de botones · card/line=tarjetas de vidrio
+   lg1..lg4=colores del logo: Mavy, Star, estrella, centro de la estrella. */
+html[data-modo="tropical"] { --bg:#FFF1E3; --glow:#FFD3B0; --ink:#4A1F1A; --sub:#7A4A3A; --accent:#E2456F; --b1:#FF8A3D; --b2:#F2547D; --card:rgba(255,255,255,.78); --line:rgba(255,138,61,.22); --lg1:#F2547D; --lg2:#4A1F1A; --lg3:#FFC93C; --lg4:#FF8A3D; }
+html[data-modo="dia"]      { --bg:#FBEFF3; --glow:#F6D0DE; --ink:#3B1F2B; --sub:#7A5563; --accent:#C8396A; --b1:#E8739B; --b2:#C8396A; --card:rgba(255,255,255,.82); --line:rgba(232,115,155,.25); --lg1:#E8739B; --lg2:#3B1F2B; --lg3:#E8B04A; --lg4:#C8396A; }
+html[data-modo="noche"]    { --bg:#0B0B12; --glow:#4A0F22; --ink:#FBEFF3; --sub:#C9B3BE; --accent:#F4B6CF; --b1:#D21F4A; --b2:#8E1838; --card:rgba(255,255,255,.07); --line:rgba(244,182,207,.18); --lg1:#F4B6CF; --lg2:#FBEFF3; --lg3:#E8B04A; --lg4:#D21F4A; }
+html[data-modo="fiesta"]   { --bg:#120331; --glow:#3B1590; --ink:#F4ECF8; --sub:#C9B6D8; --accent:#E98AD0; --b1:#5718CB; --b2:#E557B9; --card:rgba(255,255,255,.08); --line:rgba(229,87,185,.28); --lg1:#E557B9; --lg2:#F4ECF8; --lg3:#DFCEE3; --lg4:#5718CB; }
+html[data-modo="editorial"]{ --bg:#F5EDE4; --glow:#E6D2BD; --ink:#171212; --sub:#5E4A40; --accent:#8E6347; --b1:#CF8C5F; --b2:#8E6347; --card:rgba(255,255,255,.72); --line:rgba(142,99,71,.25); --lg1:#8E6347; --lg2:#171212; --lg3:#D9A441; --lg4:#CF8C5F; }
 
-  <link rel="stylesheet" href="styles.css">
+/* ---------- 3. Base estilo iPhone ---------- */
+[hidden]{ display:none !important; }   /* lo oculto siempre se oculta, aunque tenga otro display */
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html{ scroll-behavior:smooth;
+  transition: --bg .8s, --glow .8s, --ink .8s, --sub .8s, --accent .8s, --b1 .8s, --b2 .8s, --card .8s, --line .8s, --lg1 .8s, --lg2 .8s, --lg3 .8s, --lg4 .8s; }
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  background: radial-gradient(120% 60% at 50% -10%, var(--glow), transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+body.bloqueado{ overflow:hidden; }            /* mientras está abierto el aviso 18+ o el visor de fotos */
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; border:0; background:none; cursor:pointer; padding:0; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+/* Contenedor general. Celular: una columna de 440 px máximo.
+   El espacio de abajo deja libre la barra de pestañas y la barra de Stripchat. */
+.wrap{ max-width:440px; margin:0 auto;
+  padding: calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 170px); }
+
+/* ---------- 4. Encabezado: su foto primero (la marca es ella) ---------- */
+.perfil{ text-align:center; }
+.avatar{ width:104px; height:104px; border-radius:50%; object-fit:cover; display:block; margin:0 auto;
+  border:3px solid #fff; box-shadow:0 0 0 2px var(--lg3), 0 12px 30px rgba(0,0,0,.12); }
+.logo{ width:250px; height:auto; display:block; margin:16px auto 0; }
+.frase{ font-family:'Allura','Brush Script MT',cursive; font-size:34px; color:var(--accent); margin:0; line-height:1; }
+.horario-eu{ font-size:12px; color:var(--sub); margin:4px 0 0; }
+.horario{ display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--sub); margin:10px 0 0; }
+.punto-vivo{ width:8px; height:8px; border-radius:50%; background:var(--lg3); box-shadow:0 0 0 4px color-mix(in srgb, var(--lg3) 30%, transparent); }
+
+/* ---------- 5. Stripchat: la tarjeta principal, grande y con brillo ---------- */
+.stripchat{
+  display:block; margin:26px 0 12px; padding:22px 76px 22px 20px; border-radius:26px; color:#fff;
+  background:linear-gradient(135deg, var(--b1), var(--b2));
+  box-shadow:0 16px 40px color-mix(in srgb, var(--b2) 40%, transparent);
+  position:relative; overflow:hidden; transition:transform .15s;
+}
+.stripchat:active{ transform:scale(.98); }
+.stripchat.en-horario{ animation:latido 2.4s ease-in-out infinite; }      /* en su horario la tarjeta "late" suave */
+@keyframes latido{ 0%,100%{ box-shadow:0 16px 40px color-mix(in srgb, var(--b2) 40%, transparent); } 50%{ box-shadow:0 16px 54px color-mix(in srgb, var(--b2) 75%, transparent); } }
+.stripchat::after{ /* reflejo que cruza la tarjeta cada pocos segundos */
+  content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  animation:brillo 4.5s ease-in-out infinite;
+}
+@keyframes brillo{ 0%,60%{ left:-60%; } 100%{ left:130%; } }
+.sc-etq{ display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.9; }
+.sc-tit{ display:block; font-size:24px; font-weight:700; line-height:1.2; margin:6px 0 4px; }
+.sc-sub{ display:block; font-size:14px; opacity:.92; }
+.sc-flecha{ position:absolute; right:20px; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,.22); display:grid; place-items:center; font-size:20px; }
+.sc-seguir{ display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:18px; text-align:center;
+  background:var(--card); border:1px solid var(--line); font-size:15px; font-weight:500;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+
+/* ---------- 6. Títulos de sección ---------- */
+.seccion-tit{ font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:26px; margin:40px 0 4px; }
+.seccion-sub{ font-size:14px; color:var(--sub); margin:0 0 14px; }
+
+/* ---------- 7. Mundo Stripchat (MyClub): tarjeta ancha, secundaria a la principal ---------- */
+.sala{ display:flex; align-items:center; gap:12px; padding:14px; border-radius:20px; background:var(--card); border:1px solid var(--line);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:transform .15s; }
+.sala:active{ transform:scale(.98); }
+.sala-ico{ width:42px; height:42px; flex:none; border-radius:13px; display:grid; place-items:center; font-weight:700; color:#fff;
+  background:linear-gradient(135deg, var(--b1), var(--b2)); }
+.sala-txt{ flex:1; }
+.sala b{ display:block; font-size:16px; }
+.sala small{ display:block; font-size:13px; color:var(--sub); margin-top:2px; }
+.sala-flecha{ color:var(--sub); font-size:18px; }
+
+/* ---------- 8. Selector de sesiones fijo arriba (estilo iOS) ---------- */
+.sesiones-bar{
+  position:sticky; top:0; z-index:5; margin:0 -20px; padding: calc(env(safe-area-inset-top) + 10px) 20px 10px;
+  display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
+  background:var(--bg); background:color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+.sesiones-bar::-webkit-scrollbar{ display:none; }
+.chip{ flex:none; padding:8px 14px; border-radius:999px; font-size:14px; font-weight:500;
+  background:var(--card); border:1px solid var(--line); color:var(--ink); transition:background .3s,color .3s; }
+.chip.activo{ background:var(--ink); color:var(--bg); border-color:transparent; }
+
+/* ---------- 9. Catálogo de fotos por sesión ---------- */
+.sesion{ padding-top:22px; scroll-margin-top:70px; }
+.sesion h3{ font-family:'Allura','Brush Script MT',cursive; font-weight:400; font-size:44px; margin:0; color:var(--accent); line-height:1; }
+.sesion p{ font-size:14px; color:var(--sub); margin:2px 0 12px; }
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.foto{ display:block; width:100%; position:relative; border-radius:18px; overflow:hidden; aspect-ratio:4/5; background:var(--card); }
+.grid .foto:first-child:nth-last-child(odd){ grid-column:span 2; aspect-ratio:4/4.2; }  /* número impar: la primera va ancha */
+/* Protección: la imagen no recibe clics ni se puede arrastrar ni seleccionar; encima va la marca de agua */
+.foto img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;
+  -webkit-user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.marca-agua{ position:absolute; inset:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Ctext x='10' y='70' transform='rotate(-24 90 60)' font-family='Georgia' font-size='18' fill='white' fill-opacity='.22'%3EMavyStar %E2%9C%A6%3C/text%3E%3C/svg%3E"); }
+.firma-foto{ position:absolute; right:10px; bottom:8px; font-size:11px; letter-spacing:.12em; color:#fff; opacity:.85; text-shadow:0 1px 4px rgba(0,0,0,.4); pointer-events:none; }
+
+/* ---------- 10. Apóyame (solo donaciones, no se vende nada) ---------- */
+.tarjeta{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:6px 18px 18px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.fila-dato{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; }
+.fila-dato + .fila-dato{ border-top:1px solid var(--line); }
+.dato-nombre{ font-size:13px; color:var(--sub); }
+.dato-valor{ font-size:16px; font-weight:500; word-break:break-all; }
+.copiar{ flex:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; background:var(--ink); color:var(--bg); }
+.nota{ font-size:13px; color:var(--sub); margin:8px 0 0; line-height:1.45; }
+
+/* ---------- 11. Redes, otras salas (escondidas) y pie ---------- */
+.redes{ display:flex; justify-content:center; gap:14px; margin:30px 0 10px; }
+.red{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--card); border:1px solid var(--line); }
+.red svg{ width:20px; height:20px; fill:var(--ink); }
+details.otras{ margin-top:6px; }
+details.otras summary{ list-style:none; cursor:pointer; font-size:12px; color:var(--sub); opacity:.7; text-align:center; padding:8px; }
+details.otras summary::-webkit-details-marker{ display:none; }
+.otra{ display:flex; justify-content:space-between; padding:12px 16px; border-radius:16px; background:var(--card);
+  border:1px solid var(--line); margin-top:8px; font-size:14px; }
+.pie{ text-align:center; font-size:12px; letter-spacing:.24em; color:var(--accent); margin-top:12px; }
+.pie small{ display:block; letter-spacing:0; color:var(--sub); margin-top:8px; font-size:11px; }
+
+/* ---------- 12. Barra flotante de Stripchat (celular) ----------
+   Aparece cuando la tarjeta grande sale de la pantalla; queda encima de las pestañas.
+   Escondida del todo (opacidad 0) para que no se asome detrás de las pestañas. */
+.barra-sc{ position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 72px); z-index:10;
+  width:min(400px, calc(100% - 32px)); display:flex; align-items:center; gap:12px; padding:10px 10px 10px 12px; border-radius:22px;
+  background:var(--bg); background:color-mix(in srgb, var(--bg) 80%, transparent); border:1px solid var(--line);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 10px 30px rgba(0,0,0,.15);
+  transform:translate(-50%, 140%); opacity:0; pointer-events:none;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+.barra-sc.visible{ transform:translate(-50%, 0); opacity:1; pointer-events:auto; }
+.barra-sc img{ width:40px; height:40px; border-radius:50%; object-fit:cover; }
+.barra-sc .txt{ flex:1; font-size:13px; line-height:1.25; }
+.barra-sc .txt b{ display:block; font-size:15px; }
+.barra-sc a{ padding:11px 16px; border-radius:16px; font-weight:700; font-size:14px; color:#fff; background:linear-gradient(135deg,var(--b1),var(--b2)); }
+
+/* ---------- 13. Barra de pestañas estilo iOS (celular) ---------- */
+.tabbar{ position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:space-around;
+  padding:8px 8px calc(env(safe-area-inset-bottom) + 6px);
+  background:var(--bg); background:color-mix(in srgb, var(--bg) 82%, transparent); border-top:1px solid var(--line);
+  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); }
+.tabbar a{ flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; font-weight:500; color:var(--sub); padding:4px 0; }
+.tabbar svg{ width:24px; height:24px; fill:currentColor; }
+.tabbar a.activo{ color:var(--accent); }
+.bloque{ scroll-margin-top:10px; }
+
+/* ---------- 14. Aviso de mayoría de edad al entrar ---------- */
+.edad{ position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:24px;
+  background:rgba(20,8,6,.55); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.edad.oculto{ display:none; }
+.edad-caja{ width:min(360px,100%); background:#FFF6EC; color:#4A1F1A; border-radius:26px; padding:26px 22px; text-align:center; }
+.edad-caja h2{ font-family:'Playfair Display',Georgia,serif; font-weight:500; margin:6px 0 8px; font-size:24px; }
+.edad-caja p{ font-size:14px; color:#7A4A3A; margin:0 0 18px; line-height:1.45; }
+.btn-si{ display:block; width:100%; padding:15px; border-radius:16px; font-weight:700; color:#fff; background:linear-gradient(135deg,#FF8A3D,#F2547D); }
+.btn-no{ display:block; width:100%; padding:12px; margin-top:6px; font-size:14px; color:#7A4A3A; }
+
+/* ---------- 15. Visor de foto (al tocar una foto), también con marca de agua ---------- */
+.visor{ position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; padding:20px; }
+.visor.abierto{ display:flex; }
+.visor .foto{ width:min(420px,100%); }
+.visor-cerrar{ position:absolute; top:calc(env(safe-area-inset-top) + 14px); right:16px; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; font-size:20px; }
+
+
+/* ---------- 18. Saludo y momentos (historias) ---------- */
+.saludo{ display:block; margin:12px auto 0; padding:9px 16px; border-radius:999px; font-size:14px; font-weight:500;
+  background:var(--card); border:1px solid var(--line); }
+.saludo[hidden]{ display:none; }   /* sin audio configurado no se muestra */
+.momentos{ display:flex; gap:14px; overflow-x:auto; padding:18px 2px 4px; scrollbar-width:none; }
+.momentos::-webkit-scrollbar{ display:none; }
+.momento{ flex:none; width:72px; text-align:center; font-size:12px; color:var(--sub); }
+.momento .aro{ display:block; width:72px; height:72px; border-radius:50%; padding:3px; margin-bottom:6px;
+  background:conic-gradient(var(--lg3), var(--b1), var(--b2), var(--lg3)); }
+.momento img{ width:100%; height:100%; border-radius:50%; object-fit:cover; border:2px solid var(--bg); display:block; pointer-events:none; }
+
+/* ---------- 19. Eventos ---------- */
+.evento{ position:relative; overflow:hidden; border-radius:24px; padding:20px; margin-bottom:12px; color:#fff;
+  background:linear-gradient(135deg, #B3122E, #1F6B3A); box-shadow:0 14px 34px rgba(179,18,46,.25); }
+.evento::before{ /* destellos de fondo */
+  content:"✦  ✦    ✦   ✦  ✦     ✦"; position:absolute; top:auto; right:0; bottom:0; left:45%; font-size:22px; letter-spacing:14px; line-height:2.4; color:#FFE08A; opacity:.25; padding:6px; pointer-events:none; }
+.evento > *{ position:relative; }
+.ev-fecha{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.9; }
+.ev-tit{ font-family:'Playfair Display',Georgia,serif; font-size:24px; margin:6px 0; }
+.ev-desc{ font-size:14px; opacity:.92; margin:0 0 14px; line-height:1.4; }
+.ev-pie{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.ev-cuenta{ font-size:13px; font-weight:700; background:rgba(255,255,255,.18); padding:7px 12px; border-radius:999px; }
+.ev-btn{ padding:10px 16px; border-radius:14px; font-size:14px; font-weight:700; background:#fff; color:#8E1022; }
+.ev-pasado{ display:flex; gap:12px; align-items:center; padding:10px; border-radius:20px; background:var(--card); border:1px solid var(--line); width:100%; text-align:left; }
+.ev-pasado img{ width:64px; height:84px; border-radius:14px; object-fit:cover; pointer-events:none; }
+.ev-pasado b{ display:block; font-size:15px; } .ev-pasado small{ color:var(--sub); font-size:13px; }
+
+/* ---------- 20. Sobre mí ---------- */
+.sobre-intro{ font-size:15px; line-height:1.55; margin:0 0 14px; }
+.datos{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.dato{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 6px; text-align:center; }
+.dato b{ display:block; font-size:17px; } .dato span{ display:block; font-size:11px; color:var(--sub); margin-top:3px; line-height:1.3; }
+.gustos{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 16px; }
+.gustos span{ font-size:13px; padding:6px 11px; border-radius:999px; background:var(--card); border:1px solid var(--line); }
+.opiniones{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:16px; }
+.nota-total{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+.nota-total b{ font-size:26px; color:var(--accent); } .nota-total span{ font-size:13px; color:var(--sub); }
+.opiniones blockquote{ margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:14px; line-height:1.45; font-style:italic; }
+.opiniones cite{ display:block; font-style:normal; font-size:12px; color:var(--sub); margin-top:4px; }
+
+/* ---------- 21. After dark ---------- */
+.oscuro-tit{ font-family:'Allura','Brush Script MT',cursive; font-weight:400; font-size:48px; margin:40px 0 0; color:var(--accent); line-height:1; }
+.oscuro-caja{ position:relative; border-radius:20px; overflow:hidden; }
+.oscuro-caja.bloqueado .grid{ filter:blur(22px) saturate(1.2); transform:scale(1.05); pointer-events:none; }
+.oscuro-velo{ position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; color:#fff; background:rgba(0,0,0,.25); }
+.oscuro-caja.bloqueado .oscuro-velo{ display:flex; }
+.oscuro-velo p{ margin:0; font-size:15px; }
+.btn-oscuro{ padding:12px 22px; border-radius:16px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--b1),var(--b2)); }
+.foto .play{ position:absolute; left:10px; top:10px; width:30px; height:30px; border-radius:50%; background:rgba(0,0,0,.45); color:#fff; display:grid; place-items:center; font-size:13px; pointer-events:none; }
+
+/* ---------- 22. Visor de momentos ---------- */
+.historia{ position:fixed; inset:0; z-index:45; background:#000; display:none; }
+.historia.abierta{ display:block; }
+.historia video{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.hist-barras{ position:absolute; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 10px); display:flex; gap:4px; z-index:2; }
+.hist-barras i{ flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,.35); overflow:hidden; }
+.hist-barras i b{ display:block; height:100%; width:0; background:#fff; }
+.hist-zona{ position:absolute; top:0; bottom:90px; width:40%; z-index:1; }
+.hist-zona.izq{ left:0; } .hist-zona.der{ right:0; width:60%; }
+.hist-sonido, .hist-cerrar{ position:absolute; top:calc(env(safe-area-inset-top) + 24px); z-index:3; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:18px; }
+.hist-sonido{ right:64px; } .hist-cerrar{ right:14px; }
+.hist-cta{ position:absolute; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 18px); z-index:3; text-align:center; padding:15px; border-radius:18px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--b1),var(--b2)); }
+@media (min-width:960px){ .historia video{ object-fit:contain; } }
+
+
+/* ---------- 23. Galería exclusiva After dark ---------- */
+.oscuro-velo .velo-tit{ font-family:'Allura','Brush Script MT',cursive; font-size:40px; line-height:1; }
+.exclusivo{ position:fixed; inset:0; z-index:46; background:#07060B; color:#FBEFF3; display:none; }
+.exclusivo.abierta{ display:block; }
+.ex-cab{ position:absolute; left:0; right:0; top:0; z-index:3; display:flex; align-items:center; gap:10px;
+  padding:calc(env(safe-area-inset-top) + 12px) 14px 12px; background:linear-gradient(180deg, rgba(0,0,0,.65), transparent); }
+.ex-marca{ font-family:'Allura','Brush Script MT',cursive; font-size:32px; color:#F4B6CF; line-height:1; }
+.ex-etq{ flex:1; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#E8B04A; }
+.ex-boton{ width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:18px; }
+.ex-feed{ height:100%; overflow-y:auto; scroll-snap-type:y mandatory; overscroll-behavior:contain; scrollbar-width:none; }
+.ex-feed::-webkit-scrollbar{ display:none; }
+.ex-item{ position:relative; height:100vh; height:100dvh; scroll-snap-align:start; display:grid; place-items:center; overflow:hidden; }
+.ex-item .ex-fondo{ position:absolute; inset:-30px; width:calc(100% + 60px); height:calc(100% + 60px); object-fit:cover; filter:blur(28px) brightness(.55); }
+.ex-item img, .ex-item video{ position:relative; width:100%; height:100%; object-fit:contain; pointer-events:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.ex-pista{ position:absolute; bottom:calc(env(safe-area-inset-bottom) + 18px); left:0; right:0; text-align:center; font-size:12px; color:rgba(255,255,255,.75); pointer-events:none; }
+/* Llamado que aparece al terminar un video */
+.ex-fin{ position:absolute; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 50px); z-index:2; padding:16px; border-radius:22px; text-align:center;
+  background:rgba(12,10,18,.78); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); transform:translateY(20px); opacity:0; pointer-events:none; transition:.35s; }
+.ex-fin.visible{ transform:none; opacity:1; pointer-events:auto; }
+.ex-fin p{ margin:0 0 10px; font-size:16px; }
+/* Tarjeta final de la galería */
+.ex-final{ background:radial-gradient(90% 60% at 50% 20%, #4A0F22, #07060B 70%); text-align:center; padding:30px 24px; }
+.ex-final > div{ width:min(360px,100%); }
+.ex-final img{ width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid #F4B6CF; margin:0 auto 14px; display:block; }
+.ex-final h3{ font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:26px; margin:0 0 6px; }
+.ex-final p{ color:#C9B3BE; font-size:14px; margin:0 0 18px; }
+.ex-cta{ display:block; width:100%; padding:15px; border-radius:16px; font-weight:700; margin-top:10px; text-align:center; }
+.ex-cta.principal{ color:#fff; background:linear-gradient(135deg,#D21F4A,#8E1838); }
+.ex-cta.suave{ color:#FBEFF3; background:rgba(255,255,255,.1); border:1px solid rgba(244,182,207,.25); }
+@media (min-width:960px){ .ex-feed{ max-width:480px; margin:0 auto; } }
+
+
+/* ---------- 24. Video destacado ---------- */
+.destacado{ position:relative; margin-top:26px; border-radius:26px; overflow:hidden; aspect-ratio:9/14; background:#000;
+  box-shadow:0 18px 44px rgba(0,0,0,.18); }
+.destacado video{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+.dest-etq{ position:absolute; left:14px; top:14px; font-size:12px; font-weight:700; letter-spacing:.08em; color:#fff;
+  background:rgba(0,0,0,.35); padding:7px 12px; border-radius:999px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.dest-play{ position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; background:rgba(255,255,255,.25);
+  color:#fff; font-size:28px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.dest-play[hidden]{ display:none; }
+.dest-sonido{ position:absolute; right:14px; top:10px; width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.35); color:#fff; font-size:17px; }
+.dest-cta{ position:absolute; left:14px; right:14px; bottom:14px; text-align:center; padding:14px; border-radius:18px; font-weight:700; color:#fff;
+  background:linear-gradient(135deg,var(--b1),var(--b2)); }
+
+/* ---------- 25. Controles visibles en la galería y en los momentos (por si el celular no reproduce solo) ---------- */
+.ex-play, .hist-play{ position:absolute; inset:0; margin:auto; z-index:2; width:76px; height:76px; border-radius:50%;
+  background:rgba(255,255,255,.22); color:#fff; font-size:30px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.ex-play[hidden], .hist-play[hidden]{ display:none; }
+.ex-sig{ position:absolute; right:14px; bottom:calc(env(safe-area-inset-bottom) + 14px); z-index:2; padding:10px 14px; border-radius:999px;
+  font-size:13px; font-weight:700; color:#fff; background:rgba(255,255,255,.16); }
+.ex-pista{ display:none; }
+.ex-item .firma-foto{ left:14px; right:auto; bottom:calc(env(safe-area-inset-bottom) + 24px); }   /* no se cruza con "Next" */
+
+
+/* ---------- 26. Catálogo exclusivo ---------- */
+.ex-catalogo{ height:100%; overflow-y:auto; padding:calc(env(safe-area-inset-top) + 74px) 14px calc(env(safe-area-inset-bottom) + 30px); }
+.ex-catalogo[hidden], .ex-feed[hidden]{ display:none; }
+.ex-intro{ text-align:center; color:#C9B3BE; font-size:14px; margin:0 0 14px; }
+.ex-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; max-width:720px; margin:0 auto; }
+.ex-grid .foto{ border-radius:14px; }
+.ex-cierre{ max-width:420px; margin:24px auto 0; text-align:center; }
+.ex-cierre h3{ font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:22px; margin:0 0 4px; }
+.ex-cierre p{ color:#C9B3BE; font-size:14px; margin:0 0 8px; }
+@media (min-width:960px){ .ex-grid{ grid-template-columns:repeat(3,1fr); } }
+
+/* ---------- 27. Just me (carrusel horizontal) ---------- */
+.carrusel{ display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:0 20px 6px; scrollbar-width:none; }
+.carrusel::-webkit-scrollbar{ display:none; }
+.carrusel .foto{ flex:none; width:62%; scroll-snap-align:start; border-radius:22px; }
+@media (min-width:960px){ .carrusel{ margin:0; padding:0 0 6px; } .carrusel .foto{ width:32%; } }
+
+/* ---------- 16. Orden en celular: Live → Fotos → Club → Apóyame → Pie ----------
+   La columna lateral se "deshace" (display:contents) y cada bloque toma su lugar con 'order'. */
+.layout{ display:flex; flex-direction:column; }
+.lado, .contenido{ display:contents; }
+.b-perfil{ order:1; } .b-destacado{ order:2; } .b-eventos{ order:2; } .b-sobre{ order:3; } .b-justme{ order:3; } .b-fotos{ order:4; } .b-oscuro{ order:5; } .b-salas{ order:6; } .b-apoyo{ order:7; } .b-pie{ order:8; }
+
+/* ---------- 17. Computador (pantallas anchas): dos columnas ----------
+   Izquierda fija: ella, Stripchat, MyClub, apoyo. Derecha: el catálogo. */
+@media (min-width: 960px){
+  .wrap{ max-width:1240px; padding:40px 40px 60px; }
+  .layout{ display:grid; grid-template-columns:380px 1fr; gap:48px; }
+  .lado{ display:block; position:sticky; top:24px; align-self:start; max-height:calc(100vh - 48px); overflow-y:auto; scrollbar-width:none; padding:0 4px 8px 0; }
+  .lado::-webkit-scrollbar{ display:none; }
+  .contenido{ display:block; min-width:0; }
+  .destacado{ max-width:420px; margin:6px auto 0; }   /* el video destacado no ocupa toda la columna */
+  .contenido .seccion-tit{ font-size:30px; }
+  .contenido > .bloque:first-child .seccion-tit:first-child{ margin-top:6px; }   /* el primer título no deja hueco arriba */
+  #lista-eventos{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }   /* eventos lado a lado */
+  .evento{ margin:0; }
+  .ev-pasado{ grid-column:span 2; }
+  .sesiones-bar{ margin:0; padding:12px 0; }
+  /* Columnas según cuántas fotos tenga la sesión (el script pone --cols); nunca una foto huérfana con 4 */
+  .grid{ grid-template-columns:repeat(var(--cols,3),1fr); gap:12px; }
+  .grid .foto:first-child:nth-last-child(odd){ grid-column:auto; aspect-ratio:4/5; }
+  .sesion h3{ font-size:56px; }
+  .tabbar, .barra-sc{ display:none; }   /* en computador Stripchat siempre está a la vista en la columna izquierda */
+}
+
+/* Quien pidió menos movimiento en su celular no ve animaciones */
+/* ---------- 28. Protección del contenido ----------
+   Ninguna página web puede bloquear del todo una captura de pantalla (el celular la hace por fuera del navegador).
+   Lo que sí se hace: marca de agua en todo, sin clic derecho / mantener presionado / arrastrar / imprimir,
+   y un velo que tapa todo cuando la página pierde el foco (herramientas de recorte en computador,
+   vista de apps abiertas del celular) o cuando se presiona la tecla de captura en computador. */
+.velo-proteccion{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; text-align:center;
+  background:rgba(10,8,14,.92); backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px); color:#FBEFF3; font-size:15px; padding:30px; }
+.velo-proteccion.activo{ display:flex; }
+.velo-proteccion b{ display:block; font-family:'Allura','Brush Script MT',cursive; font-size:42px; font-weight:400; color:#F4B6CF; }
+.foto, .destacado, .historia, .exclusivo, .carrusel{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+@media print{ body *{ display:none !important; } body::after{ content:"MavyStar ✦ stripchat.com/MavyStar"; display:block; padding:40px; font:20px Georgia; } }
+
+@media (prefers-reduced-motion: reduce){
+  html{ transition:none; scroll-behavior:auto; }
+  .stripchat::after{ animation:none; }
+}
+</style>
 </head>
-<body class="is-locked">
+<body class="bloqueado">
 
-  <!-- =================================================================
-       1. AGE GATE (+18)
-       Se muestra al cargar. script.js lo oculta si el visitante ya
-       confirmó en esta sesión (sessionStorage).
-       ================================================================= -->
-  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
-    <div class="age-gate__card">
-      <div class="age-gate__badge">18+</div>
-      <h2 id="age-gate-title">Adults Only</h2>
-      <p>This website promotes adult live entertainment. You must be at least 18 years old (or the age of majority where you live) to enter.</p>
-      <div class="age-gate__actions">
-        <button id="age-enter" class="btn btn-primary" type="button">I am 18 or older — Enter</button>
-        <button id="age-exit" class="btn btn-ghost" type="button">Exit</button>
-      </div>
-    </div>
+<!-- ===== Velo de protección (lo activa el script) ===== -->
+<div class="velo-proteccion" id="velo-proteccion" aria-hidden="true"><div><b>Always me ✦</b>Come see me live on Stripchat</div></div>
+
+<!-- ===== Aviso 18+ ===== -->
+<div class="edad" id="edad" role="dialog" aria-modal="true" aria-labelledby="edad-tit">
+  <div class="edad-caja">
+    <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC93C" d="M12 1.5 Q13.2 10.8 22.5 12 Q13.2 13.2 12 22.5 Q10.8 13.2 1.5 12 Q10.8 10.8 12 1.5Z"/></svg>
+    <h2 id="edad-tit">18+ only</h2>
+    <p>This page links to adult content. By entering you confirm you are 18 or older.</p>
+    <button class="btn-si" id="edad-si">I’m 18 or older</button>
+    <button class="btn-no" id="edad-no">Leave</button>
   </div>
+</div>
 
-  <!-- =================================================================
-       2. HEADER
-       ================================================================= -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="./" class="logo" aria-label="MavyStar home">
-        <!-- Logo SVG inline: estrella (por "Star") con punto rojo de transmisión al centro -->
-        <svg class="logo__icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <polygon points="16.0,3.8 19.3,12.3 28.4,12.8 21.3,18.5 23.6,27.3 16.0,22.4 8.4,27.3 10.7,18.5 3.6,12.8 12.7,12.3"
-                   fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="16" cy="17" r="3.6" fill="#E11D48"/>
-        </svg>
-        <span class="logo__text">Mavy<span class="logo__accent">Star</span></span>
+<main class="wrap layout">
+
+  <!-- Columna lateral (en computador queda fija a la izquierda) -->
+  <aside class="lado">
+
+    <!-- ===== Perfil + Stripchat (pestaña "Live") ===== -->
+    <div class="bloque b-perfil" id="inicio">
+      <header class="perfil">
+        <img class="avatar" src="media/avatar.jpg" alt="MavyStar smiling with a hibiscus flower">
+        <svg class="logo" role="img" aria-label="MavyStar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3845 1166"><path style="fill:var(--lg1)" fill-rule="evenodd" d="M1757.4,1125.5C1740.1,1122.5 1727.0,1116.4 1712.4,1104.8C1675.0,1075.1 1673.7,1003.5 1709.8,953.1C1735.8,916.9 1772.9,888.7 1835.5,858.0C1849.8,850.9 1864.3,844.0 1867.8,842.6C1882.0,836.6 1929.6,814.7 1930.6,813.7C1933.8,810.2 1965.0,714.6 1965.0,708.3C1965.0,706.6 1964.4,706.0 1962.8,706.1C1961.1,706.1 1958.6,708.6 1953.5,715.3C1931.2,744.4 1909.4,765.3 1887.5,778.6C1883.1,781.2 1878.9,784.2 1878.3,785.1C1876.6,787.4 1862.2,793.3 1851.4,796.1C1839.5,799.2 1816.1,799.5 1806.0,796.6C1793.5,793.0 1787.5,789.3 1777.7,779.3C1766.9,768.2 1763.9,764.0 1760.0,753.7C1749.7,727.3 1751.4,687.1 1764.9,633.3C1769.5,615.1 1769.9,611.0 1767.2,611.0C1766.3,611.0 1761.4,612.3 1756.4,613.9C1742.6,618.3 1734.1,619.4 1716.5,619.4C1699.8,619.4 1689.0,617.9 1678.5,613.9C1668.8,610.2 1668.5,610.4 1659.6,625.3C1655.2,632.6 1648.6,643.1 1644.9,648.8C1641.1,654.5 1637.8,660.1 1637.4,661.3C1637.0,662.4 1632.2,669.9 1626.7,677.9C1598.9,718.1 1570.4,752.6 1548.9,772.0C1543.2,777.1 1536.7,783.2 1534.5,785.4C1516.2,804.1 1479.3,810.4 1456.6,798.8C1452.2,796.6 1442.0,787.3 1442.0,785.6C1442.0,785.0 1440.4,781.3 1438.5,777.4C1430.4,761.0 1425.1,725.6 1425.0,687.5C1425.0,662.9 1423.4,662.2 1411.1,681.1C1383.3,724.1 1351.5,758.7 1321.5,778.7C1317.7,781.3 1313.9,784.2 1313.2,785.2C1309.7,790.1 1285.0,800.0 1269.8,802.6C1259.0,804.5 1238.8,804.0 1230.5,801.7C1219.5,798.7 1203.0,788.3 1203.0,784.5C1203.0,783.8 1202.3,782.6 1201.4,781.9C1198.4,779.4 1192.3,769.5 1189.5,762.5C1186.4,754.7 1184.4,743.4 1183.4,728.8C1182.8,719.3 1182.7,719.0 1180.4,719.0C1178.7,719.0 1177.0,720.5 1173.9,725.2C1160.9,744.5 1139.6,766.6 1123.3,777.7C1118.3,781.2 1114.0,784.6 1113.7,785.3C1112.9,787.5 1098.2,794.7 1086.7,798.5C1073.2,803.0 1062.9,804.4 1046.1,803.8C1034.1,803.4 1031.3,802.9 1022.8,800.0C1013.5,796.9 998.0,788.1 998.0,786.0C998.0,785.4 995.9,782.7 993.3,779.8C979.3,764.3 971.3,747.2 967.4,724.5C965.3,712.3 965.0,679.3 966.8,662.0C972.6,607.8 998.2,539.4 1031.0,490.4C1046.8,466.7 1071.6,439.2 1090.3,424.5C1094.5,421.2 1098.2,417.7 1098.5,416.8C1099.9,412.8 1129.7,395.8 1145.7,390.0C1163.7,383.5 1174.6,381.6 1194.0,381.5C1209.1,381.5 1212.6,381.8 1220.0,383.8C1244.4,390.4 1261.8,404.5 1269.1,423.7C1270.5,427.4 1274.3,426.7 1276.3,422.5C1277.2,420.5 1278.0,418.5 1278.0,418.0C1278.0,415.9 1288.5,395.5 1291.1,392.5C1295.7,387.3 1301.6,385.6 1314.0,385.6C1335.5,385.7 1353.1,393.3 1357.5,404.2C1360.7,412.2 1360.8,411.9 1329.5,496.5C1303.3,567.2 1278.1,641.6 1271.6,667.0C1264.6,694.4 1261.1,718.9 1262.9,728.4C1266.6,748.5 1281.6,753.1 1305.5,741.5C1325.4,731.8 1344.2,713.4 1371.2,677.5C1377.0,669.8 1382.0,662.5 1382.4,661.3C1382.8,660.1 1385.3,655.8 1387.9,651.8C1402.8,629.2 1421.9,592.6 1426.1,578.5C1428.0,572.3 1431.0,515.3 1434.5,420.0C1435.6,391.3 1436.8,388.1 1448.4,382.8C1453.1,380.7 1454.8,380.5 1470.0,380.6C1485.1,380.6 1487.2,380.9 1494.6,383.3C1508.2,387.8 1514.8,394.2 1517.1,405.0C1518.4,411.0 1518.3,413.8 1514.5,471.0C1503.6,634.9 1501.3,725.3 1507.7,736.2C1510.3,740.7 1514.7,741.1 1520.3,737.5C1530.5,730.6 1556.2,703.1 1572.4,681.4C1585.2,664.4 1586.0,663.2 1586.0,662.2C1586.0,661.7 1591.6,653.0 1598.3,642.9C1611.0,624.0 1628.1,596.7 1631.9,589.3C1634.7,583.7 1634.6,582.6 1630.7,577.5C1626.1,571.5 1617.7,554.3 1614.1,543.5C1602.3,508.1 1602.3,468.0 1613.9,424.5C1626.1,378.9 1656.7,343.5 1690.0,336.4C1717.7,330.5 1737.9,343.8 1745.2,372.6C1748.5,385.5 1748.5,415.2 1745.2,432.0C1738.3,466.9 1720.8,514.5 1699.8,555.7C1695.5,564.0 1692.0,571.8 1692.0,572.9C1692.0,577.6 1709.7,583.0 1725.2,583.0C1743.8,583.0 1761.1,577.5 1776.7,566.4C1788.5,558.0 1792.7,551.2 1803.8,522.0C1814.0,495.5 1836.2,434.5 1843.2,414.2C1851.1,391.0 1852.4,388.3 1857.7,385.0C1864.3,380.8 1870.6,379.6 1883.4,380.3C1910.0,381.7 1928.0,392.1 1928.0,405.9C1928.0,412.8 1925.7,420.9 1919.5,437.0C1901.8,482.3 1867.9,573.9 1857.1,605.4C1837.2,663.5 1829.9,709.4 1837.5,727.6C1845.8,747.6 1867.9,747.7 1894.1,728.0C1910.6,715.6 1944.7,675.1 1950.9,660.5C1951.6,658.9 1954.3,654.1 1956.9,650.0C1976.3,619.7 2000.1,571.9 2013.5,536.5C2028.6,496.5 2049.2,434.9 2054.6,413.7C2060.5,390.6 2063.2,386.4 2074.5,382.5C2090.2,377.0 2122.6,383.6 2131.5,394.2C2138.3,402.2 2138.5,410.0 2132.6,429.1C2113.3,491.4 2104.2,520.1 2078.8,599.0C2070.6,624.6 2062.4,650.9 2060.5,657.5C2056.5,671.7 2054.7,677.8 2040.1,723.1C2028.5,759.5 2027.7,763.0 2031.0,763.0C2036.0,763.0 2077.0,734.6 2099.5,715.4C2120.4,697.6 2149.7,667.5 2152.1,661.3C2152.6,660.0 2156.2,654.9 2160.1,649.9C2170.0,637.4 2182.2,618.9 2190.5,603.7C2194.3,596.7 2198.0,591.0 2198.6,591.0C2201.6,591.0 2202.3,596.8 2201.0,609.1C2199.7,620.8 2200.1,648.2 2201.6,655.8C2202.2,658.9 2202.1,659.0 2199.1,659.0C2196.8,659.0 2196.0,659.5 2196.0,660.8C2196.0,661.7 2192.6,667.0 2188.5,672.5C2160.2,710.1 2118.3,749.6 2077.8,776.9C2072.0,780.8 2067.0,784.6 2066.7,785.4C2066.1,787.0 2044.4,800.1 2026.0,810.0C2018.6,813.9 2011.5,818.2 2010.4,819.3C2009.0,820.7 2005.3,830.4 2000.5,845.0C1974.6,923.0 1952.0,976.1 1923.3,1025.5C1922.6,1026.6 1921.4,1029.1 1920.5,1031.0C1915.8,1041.6 1896.9,1065.0 1879.2,1082.2C1855.4,1105.3 1830.5,1119.3 1803.8,1124.5C1792.2,1126.8 1767.7,1127.3 1757.4,1125.5ZM1789.7,1073.3C1793.6,1071.6 1799.9,1068.2 1803.7,1065.7C1814.4,1058.6 1834.0,1037.9 1838.6,1028.8C1839.6,1026.7 1844.3,1018.8 1848.9,1011.3C1867.5,981.0 1891.5,929.1 1907.1,885.7C1912.5,870.4 1913.2,866.0 1910.0,866.0C1908.8,866.0 1897.5,871.0 1884.7,877.0C1794.9,919.7 1748.9,958.8 1732.9,1006.1C1729.2,1017.0 1727.8,1035.0 1729.9,1045.0C1733.1,1060.3 1742.7,1071.3 1757.0,1076.1C1758.4,1076.6 1764.7,1076.8 1771.0,1076.6C1781.2,1076.4 1783.3,1076.0 1789.7,1073.3ZM884.5,932.1C860.8,927.8 840.2,918.2 823.6,903.6C778.1,863.4 762.5,790.4 778.6,693.5C790.4,622.3 807.9,565.3 853.2,450.5C860.3,432.4 868.4,411.6 871.2,404.5C874.0,397.4 880.3,382.1 885.2,370.6C898.0,340.4 912.5,304.5 917.7,290.0C940.9,224.9 945.3,203.1 936.3,196.1C925.5,187.5 901.7,205.1 865.1,249.0C852.7,263.8 835.4,286.9 832.3,292.8C830.9,295.4 828.6,299.0 827.1,301.0C817.1,313.9 791.2,353.3 770.4,387.2C752.2,417.0 753.0,415.6 753.0,416.8C753.0,417.3 745.0,431.9 735.2,449.2C718.8,477.9 702.7,507.6 676.0,557.5C663.8,580.5 625.0,658.6 625.0,660.2C625.0,660.9 622.3,667.1 619.1,674.0C604.9,704.1 597.3,720.6 590.3,736.5C572.6,776.7 569.7,779.8 547.0,783.2C532.6,785.3 509.8,778.4 500.0,768.9C494.6,763.6 492.6,759.5 492.8,753.5C492.9,747.6 500.9,719.1 512.0,685.5C516.3,672.3 524.6,646.9 530.5,629.0C536.4,611.1 543.0,591.3 545.2,585.0C553.3,561.8 575.5,496.4 588.7,457.0C596.1,434.7 603.9,411.6 606.0,405.5C620.3,364.6 625.9,348.1 634.3,322.5C639.5,306.6 645.3,288.6 647.1,282.5C663.8,225.6 668.1,205.3 668.3,184.0C668.4,172.6 668.2,171.1 666.0,166.5L663.5,161.5L657.9,161.5C653.4,161.5 651.3,162.2 646.5,165.0C638.6,169.7 611.7,196.6 599.8,211.5C583.3,232.4 550.7,279.7 544.8,291.3C543.6,293.6 537.4,304.3 531.0,315.0C506.8,355.3 473.0,414.5 473.0,416.5C473.0,417.1 467.1,428.8 459.9,442.6C452.6,456.3 442.9,474.7 438.3,483.5C416.2,525.5 354.7,650.9 351.1,661.2C350.1,664.1 344.3,677.5 338.3,691.0C310.6,752.8 301.6,773.5 296.5,787.5C291.3,802.0 282.7,819.0 278.1,824.2C271.6,831.5 267.8,832.5 248.0,832.4C232.8,832.4 230.9,832.2 223.5,829.7C208.2,824.5 201.0,817.8 200.2,807.7C199.3,796.3 203.8,780.8 226.5,715.5C231.3,701.8 240.1,676.3 246.0,659.0C257.9,624.1 267.9,595.5 276.3,572.0C283.7,551.3 315.0,461.0 323.5,435.5C360.8,324.8 368.7,299.2 383.5,242.5C399.0,183.4 402.3,138.7 393.3,113.5C385.3,91.6 370.1,82.7 343.0,84.3C298.9,87.0 239.0,124.7 192.5,179.0C157.5,219.9 135.1,259.4 123.0,301.9C114.0,333.1 111.0,352.8 111.0,379.3C111.0,434.1 126.3,464.5 163.5,483.3C175.3,489.2 179.2,492.5 178.8,496.3C178.0,504.7 153.6,511.3 131.8,509.0C84.3,504.0 51.1,468.3 42.9,413.5C37.7,378.2 40.0,343.4 50.1,306.5C64.0,256.0 82.7,221.8 124.8,170.0C166.2,119.1 233.4,72.2 292.5,53.0C296.4,51.8 300.9,49.9 302.6,48.9C308.1,45.6 331.2,41.6 351.5,40.5C371.5,39.4 397.5,42.6 406.7,47.3C428.4,58.6 434.9,62.9 443.5,72.2C463.1,93.1 470.7,116.6 471.7,159.0C472.7,201.6 467.4,235.1 449.3,302.0C447.9,307.2 443.6,321.6 439.7,334.0C424.0,384.3 413.8,418.8 413.3,423.2C412.8,427.8 412.8,428.0 415.1,428.0C417.0,428.0 418.1,426.8 420.2,422.7C421.8,419.8 423.0,417.0 423.0,416.5C423.0,415.9 424.8,412.5 426.9,408.8C429.1,405.1 432.7,398.6 435.0,394.3C442.4,380.7 472.9,327.8 484.0,309.5C488.0,302.9 492.0,295.7 493.0,293.5C497.9,282.1 534.7,224.5 554.3,197.5C605.8,126.6 644.7,96.7 685.5,96.7C716.9,96.7 734.3,110.3 742.7,141.5C745.3,151.1 745.4,152.6 745.5,176.5C745.5,209.5 743.8,221.3 730.9,274.5C722.8,308.2 719.6,319.1 701.5,374.5C686.6,420.4 678.0,448.2 678.0,450.5C678.0,451.4 678.9,452.0 680.2,452.0C682.1,452.0 684.2,449.0 692.1,435.2C697.4,426.0 702.0,417.6 702.4,416.5C703.3,413.9 722.8,380.5 733.0,364.0C735.9,359.3 739.9,352.8 741.8,349.5C746.6,341.3 763.0,315.5 770.2,304.8C773.4,299.9 776.5,294.9 777.0,293.5C778.8,288.9 805.7,250.7 819.1,234.0C870.9,169.0 909.4,137.0 943.8,130.4C952.6,128.7 969.8,128.6 977.2,130.1C993.5,133.5 1007.2,145.2 1014.3,161.7C1022.1,180.1 1022.0,213.2 1013.9,247.0C1007.5,274.0 996.8,309.6 987.6,334.2C985.7,339.3 980.9,352.3 977.0,363.0C973.1,373.7 967.7,388.1 965.0,395.0C962.4,401.9 959.4,410.0 958.4,413.0C954.8,424.1 944.0,453.9 937.7,470.5C908.0,548.0 883.5,623.5 871.7,674.0C860.0,723.9 857.5,742.2 857.5,778.5C857.5,818.6 860.6,836.3 871.7,859.0C881.5,879.3 897.6,892.7 919.0,898.7C924.2,900.1 929.3,900.5 944.8,900.5C963.9,900.5 964.2,900.5 966.1,902.9C971.4,909.4 967.0,917.2 954.2,923.8C936.4,933.1 908.7,936.4 884.5,932.1ZM1094.1,744.4C1101.4,742.2 1112.3,736.7 1119.0,731.7C1137.5,718.0 1165.1,684.8 1176.5,662.5C1178.8,658.1 1183.2,650.0 1186.4,644.6C1210.9,602.4 1239.1,530.5 1246.4,491.1C1251.5,464.3 1243.0,443.2 1224.4,436.0C1216.8,433.0 1202.5,432.7 1193.5,435.4C1142.3,450.5 1084.0,532.0 1057.2,626.0C1050.2,650.4 1047.6,668.2 1047.5,692.0C1047.5,721.8 1052.9,735.8 1067.3,743.0C1074.4,746.6 1084.9,747.1 1094.1,744.4ZM1671.3,518.2C1684.8,490.2 1697.6,453.6 1703.1,427.5C1706.1,413.1 1706.5,391.3 1703.8,386.3C1698.8,377.3 1691.5,377.6 1682.4,387.2C1673.8,396.1 1668.8,405.9 1662.9,425.5C1654.6,452.7 1652.5,466.9 1653.3,491.6C1654.0,516.0 1657.6,532.0 1662.3,532.0C1664.3,532.0 1665.6,530.1 1671.3,518.2Z"/><path style="fill:var(--lg2)" fill-rule="evenodd" d="M2396.0,815.4C2394.1,815.2 2387.6,814.5 2381.5,813.9C2367.7,812.6 2345.2,808.1 2329.0,803.5C2309.8,798.0 2280.0,786.7 2280.0,784.8C2280.0,784.3 2276.5,782.3 2272.3,780.3C2243.9,767.2 2231.3,771.4 2223.5,796.5L2222.3,800.5L2212.2,800.8L2202.1,801.1L2201.5,722.3C2201.2,679.0 2200.8,636.5 2200.7,628.0C2200.6,619.5 2200.9,608.6 2201.4,603.9C2202.1,596.4 2202.0,595.2 2200.5,593.6C2198.9,592.1 2198.9,591.4 2200.0,587.9C2201.8,582.6 2202.5,582.2 2209.7,582.8L2215.8,583.2L2217.5,592.9C2220.3,608.9 2226.6,632.1 2231.9,646.3C2234.7,653.8 2237.0,660.4 2237.0,661.0C2237.0,663.2 2249.8,687.9 2255.5,696.6C2285.4,742.5 2323.6,770.8 2370.4,781.7C2376.5,783.1 2382.2,784.9 2383.0,785.6C2388.2,789.9 2441.8,789.9 2447.0,785.6C2447.8,784.9 2453.2,783.1 2458.8,781.7C2515.3,767.2 2550.1,726.7 2552.6,672.6C2553.7,650.7 2550.5,633.2 2542.6,616.5C2524.4,578.0 2490.6,553.6 2398.0,512.5C2326.8,480.8 2299.2,466.0 2273.6,445.6C2262.1,436.5 2245.5,420.4 2244.0,416.9C2243.5,415.6 2239.9,410.2 2236.0,405.0C2220.6,383.9 2212.3,364.5 2207.4,337.5C2204.6,322.1 2204.8,284.7 2207.8,268.8C2214.6,232.7 2229.6,204.1 2254.9,179.0C2274.5,159.6 2293.9,147.1 2321.4,136.5C2348.0,126.2 2369.7,122.5 2402.5,122.5C2443.5,122.5 2469.7,127.8 2511.0,144.5C2540.1,156.3 2545.6,157.5 2555.8,154.5C2562.5,152.5 2570.7,145.0 2574.0,137.8C2575.4,134.9 2576.9,132.2 2577.5,131.8C2579.0,130.7 2592.8,130.9 2593.5,132.0C2594.3,133.3 2594.9,273.9 2594.2,299.2L2593.7,319.0L2586.5,319.0L2579.2,319.0L2577.1,310.7C2571.6,289.5 2569.8,283.4 2565.5,271.9C2548.8,227.6 2526.1,196.8 2494.0,175.0C2467.5,157.1 2439.6,148.9 2404.5,148.9C2367.3,148.8 2344.2,156.3 2320.3,176.2C2295.0,197.2 2281.7,227.0 2281.7,262.5C2281.7,297.0 2292.9,322.0 2319.1,346.3C2337.2,363.2 2371.2,383.1 2408.4,398.5C2427.7,406.5 2448.3,416.0 2449.4,417.4C2450.0,418.2 2456.4,421.6 2463.7,424.9C2521.4,451.2 2557.1,473.9 2585.0,501.9C2611.9,528.9 2624.6,553.5 2631.2,591.0C2633.3,603.3 2632.8,637.6 2630.1,653.9C2621.7,705.6 2589.8,752.0 2544.2,779.0C2540.1,781.4 2536.6,784.0 2536.3,784.7C2534.5,789.3 2498.1,803.4 2472.5,809.4C2453.6,813.8 2411.1,817.2 2396.0,815.4ZM2806.0,811.0C2787.6,808.4 2765.4,799.0 2756.0,789.7C2737.2,771.2 2727.1,749.5 2722.5,717.5C2720.9,706.5 2720.7,691.6 2720.6,542.7C2720.5,400.5 2720.3,379.8 2719.0,379.0C2718.1,378.4 2704.0,378.0 2686.7,378.0L2655.9,378.0L2656.2,368.3L2656.5,358.7L2663.5,357.0C2679.0,353.3 2695.2,345.9 2710.5,335.7C2724.3,326.4 2747.6,302.9 2752.9,292.8C2753.9,291.0 2757.3,285.4 2760.4,280.5C2772.0,262.4 2782.3,239.1 2788.7,216.3L2792.4,202.9L2803.0,203.2L2813.5,203.5L2813.7,277.4C2813.8,337.6 2814.1,351.4 2815.2,352.1C2815.9,352.6 2844.7,353.0 2879.2,353.0L2942.0,353.0L2942.0,365.5L2942.0,378.0L2925.8,378.2C2916.8,378.3 2899.8,378.2 2888.0,378.1C2876.2,377.9 2854.7,378.1 2840.2,378.5L2813.9,379.3L2814.3,544.4C2814.6,691.5 2814.8,710.3 2816.2,716.5C2823.7,749.2 2842.2,765.0 2873.1,765.0C2894.3,765.0 2912.8,757.4 2934.8,739.6C2939.4,736.0 2943.5,733.0 2944.1,733.0C2945.9,733.0 2952.9,741.3 2953.0,743.4C2953.0,747.3 2938.4,763.5 2924.5,775.0C2920.2,778.6 2914.8,783.3 2912.5,785.5C2904.0,793.7 2878.8,804.6 2858.2,809.1C2847.1,811.4 2817.2,812.5 2806.0,811.0ZM3316.0,808.6C3294.9,803.1 3285.5,795.6 3276.2,776.8C3264.3,752.7 3263.8,749.2 3263.3,680.8L3262.9,625.1L3267.7,624.5C3270.3,624.1 3274.1,623.4 3276.0,623.0C3279.1,622.2 3305.9,617.8 3339.2,612.4C3345.1,611.5 3350.5,611.0 3351.4,611.3C3352.7,611.8 3352.9,619.4 3353.2,672.7C3353.6,730.8 3353.7,733.8 3355.7,740.7C3358.3,749.8 3361.8,755.8 3367.1,760.4C3372.9,765.3 3376.6,766.3 3387.4,765.8C3397.6,765.3 3402.4,763.6 3412.1,757.0C3415.3,754.8 3418.6,753.0 3419.4,753.0C3421.3,753.0 3427.0,760.3 3427.0,762.8C3427.0,764.9 3406.8,787.2 3400.9,791.6C3378.9,808.0 3341.7,815.5 3316.0,808.6ZM3449.8,801.3L3445.0,800.9L3445.0,792.5C3445.0,782.8 3444.1,783.6 3457.0,782.5C3489.3,779.8 3499.7,768.6 3502.9,733.0C3504.3,718.2 3504.3,460.5 3503.0,443.1C3500.1,405.7 3488.6,393.4 3454.7,391.2L3444.5,390.5L3444.2,383.6C3444.0,379.8 3444.3,376.3 3444.7,375.9C3445.7,374.9 3458.1,372.2 3528.0,358.0C3557.4,352.0 3583.9,346.6 3586.8,346.0C3589.7,345.3 3592.3,345.0 3592.6,345.2C3592.8,345.5 3593.3,369.4 3593.7,398.3C3594.3,450.9 3594.3,451.0 3596.4,451.0C3598.0,451.0 3599.2,449.4 3601.5,444.3C3603.1,440.6 3606.9,433.6 3609.8,428.6C3612.8,423.6 3615.8,418.0 3616.5,416.3C3620.6,406.6 3649.2,375.5 3663.1,365.7C3698.9,340.4 3741.7,334.8 3773.4,351.3C3795.1,362.6 3807.1,384.3 3805.6,409.5C3804.5,427.5 3799.5,439.4 3788.7,449.8C3778.4,459.6 3767.0,464.0 3751.5,464.0C3735.7,464.0 3726.4,460.5 3718.1,451.5C3712.6,445.5 3709.8,439.2 3706.1,425.0C3701.7,407.5 3700.0,404.7 3691.7,400.5C3680.2,394.8 3660.5,400.5 3648.2,413.1C3623.3,438.4 3607.5,469.3 3599.3,508.0C3597.7,515.8 3597.5,525.2 3597.2,618.5C3597.0,689.7 3597.2,723.4 3598.0,730.0C3602.4,767.2 3615.9,779.5 3656.0,782.7L3665.5,783.5L3665.5,792.5L3665.5,801.5L3560.0,801.6C3502.0,801.6 3452.4,801.5 3449.8,801.3ZM3329.0,544.0C3312.7,541.6 3271.1,534.7 3265.4,533.5C3263.3,533.0 3263.3,532.5 3262.7,496.8C3261.9,453.1 3260.9,443.8 3254.1,418.5C3249.4,401.3 3236.7,385.2 3221.4,377.3C3211.6,372.2 3204.1,370.2 3188.6,368.7L3176.5,367.5L3176.2,356.1C3176.1,349.6 3176.4,344.2 3176.9,343.7C3178.4,342.2 3217.7,342.9 3231.0,344.6C3290.7,352.2 3329.3,379.7 3343.4,424.7C3351.0,448.9 3353.0,467.9 3353.0,515.8L3353.0,547.0L3350.2,546.9C3348.7,546.8 3339.2,545.5 3329.0,544.0Z"/><path style="fill:var(--lg3)" fill-rule="evenodd" d="M3138.6,849.2C3138.2,842.2 3137.2,829.8 3136.4,821.5C3135.6,813.2 3134.3,799.5 3133.4,791.0C3127.7,731.4 3116.5,684.2 3100.7,653.2C3085.7,623.8 3052.1,604.0 2998.5,593.2C2976.6,588.7 2956.7,586.2 2915.5,582.5C2889.7,580.2 2888.0,580.0 2888.0,578.7C2888.0,577.9 2896.0,576.8 2913.7,575.2C3032.7,564.5 3074.1,548.1 3101.3,500.8C3109.6,486.4 3120.9,451.0 3124.9,427.0C3131.1,389.5 3136.8,338.5 3138.7,304.1C3139.1,294.9 3139.6,292.0 3140.7,292.0C3141.4,292.0 3142.0,292.8 3142.0,293.8C3142.0,298.1 3145.2,343.1 3146.5,358.0C3159.3,498.8 3185.2,541.7 3269.0,561.0C3293.1,566.6 3371.9,577.0 3389.8,577.0C3392.8,577.0 3394.0,577.4 3394.0,578.4C3394.0,580.1 3393.7,580.2 3362.5,583.0C3268.3,591.6 3222.5,605.2 3195.5,632.4C3182.3,645.7 3176.6,656.1 3166.9,684.5C3157.7,711.5 3152.0,744.2 3146.5,801.0C3143.6,830.8 3142.0,850.5 3142.0,856.2C3142.0,860.4 3141.6,862.0 3140.6,862.0C3139.6,862.0 3139.1,859.0 3138.6,849.2ZM3143.0,645.8C3143.1,641.2 3148.8,622.3 3152.3,615.4C3162.1,596.0 3175.9,586.4 3199.6,582.9C3207.4,581.8 3208.0,581.5 3208.0,579.4C3208.0,577.8 3207.3,576.9 3205.8,576.5C3181.3,571.2 3172.1,567.2 3163.8,558.1C3157.6,551.5 3154.7,546.6 3150.6,536.6C3147.7,529.3 3143.0,510.7 3143.0,506.5C3143.0,504.5 3142.5,504.0 3140.5,504.0C3138.6,504.0 3138.0,504.5 3138.0,506.0C3138.0,513.7 3131.0,537.3 3125.8,547.2C3121.5,555.3 3113.0,563.4 3104.3,567.6C3097.6,570.8 3080.1,576.0 3075.9,576.0C3074.5,576.0 3074.0,576.7 3074.0,579.0C3074.0,581.2 3074.5,582.0 3075.8,582.0C3079.7,582.0 3098.5,587.2 3103.8,589.7C3112.4,593.8 3123.7,605.6 3128.3,615.1C3131.8,622.4 3138.0,642.3 3138.0,646.2C3138.0,647.5 3138.7,648.0 3140.5,648.0C3142.4,648.0 3143.0,647.5 3143.0,645.8Z"/><path style="fill:var(--lg4)" fill-rule="evenodd" d="M3138.5,649.8C3137.4,640.6 3132.5,623.9 3128.3,615.1C3123.7,605.6 3112.4,593.8 3103.8,589.7C3097.8,586.8 3081.1,582.4 3072.2,581.4C3068.2,580.9 3067.0,580.3 3067.0,579.0C3067.0,577.7 3068.2,577.1 3072.3,576.6C3096.5,573.8 3116.4,563.4 3124.7,549.3C3130.2,539.8 3135.7,522.3 3138.1,506.2C3139.6,496.4 3141.4,495.3 3142.5,503.8C3143.5,512.7 3147.6,529.0 3150.6,536.6C3160.6,561.3 3172.6,570.0 3206.2,576.6C3211.1,577.5 3215.0,578.8 3215.0,579.4C3215.0,580.1 3210.3,581.3 3203.1,582.4C3175.6,586.5 3162.5,595.1 3152.3,615.4C3148.3,623.3 3143.3,640.7 3142.3,650.0C3141.5,658.1 3139.4,658.0 3138.5,649.8ZM1991.7,239.5C1984.1,237.6 1981.2,236.0 1976.0,230.8C1969.1,223.9 1966.5,217.3 1966.6,206.5C1966.6,191.9 1972.4,182.9 1986.0,176.2C1993.9,172.3 2006.0,172.3 2014.0,176.2C2025.1,181.7 2032.9,193.0 2033.8,204.8C2034.2,210.7 2033.9,212.5 2031.1,219.1C2024.2,235.6 2008.5,243.7 1991.7,239.5Z"/></svg>
+        <p class="frase">Always me</p>
+        <p class="horario" id="horario"><span class="punto-vivo" aria-hidden="true"></span><span id="horario-txt">Usually live 7:00 AM – 2:30 PM (Colombia)</span></p>
+        <p class="horario-eu" id="horario-eu"></p>
+      </header>
+      <!-- Stripchat: la promoción principal. data-link dice qué enlace de CONFIG usar -->
+      <a class="stripchat" id="stripchat" data-link="stripchat" href="#" target="_blank" rel="noopener">
+        <span class="sc-etq">My main room</span>
+        <span class="sc-tit">✦ Watch me live on Stripchat</span>
+        <span class="sc-sub">Free to watch · HD interactive room</span>
+        <span class="sc-flecha" aria-hidden="true">→</span>
       </a>
-      <span class="header-badge">Official Model Page</span>
+      <a class="sc-seguir" data-link="stripchat" href="#" target="_blank" rel="noopener">♡ Follow me on Stripchat to know when I’m live</a>
+      <!-- Saludo con su voz: solo aparece cuando CONFIG.saludo tiene un audio -->
+      <button class="saludo" id="saludo" hidden>🔊 Hear my hello</button>
+      <!-- Momentos: clips cortos de ella estilo historias (los pinta el script) -->
+      <div class="momentos" id="momentos" aria-label="My moments"></div>
     </div>
-  </header>
 
-  <main>
-    <!-- =================================================================
-         3. PERFIL PRINCIPAL (hero)
-         Textos rellenados desde MODEL en script.js.
-         ================================================================= -->
-    <section class="profile container" aria-labelledby="model-name">
-      <figure class="photo-frame photo-frame--featured" data-missing="assets/featured-model.jpg">
-        <img src="assets/featured-model.jpg" alt="" width="800" height="1000" fetchpriority="high" data-model-photo>
-      </figure>
+    <!-- ===== Mundo Stripchat (pestaña "Club"): solo MyClub, que es de Stripchat ===== -->
+    <div class="bloque b-salas" id="club">
+      <h2 class="seccion-tit">More of me on Stripchat</h2>
+      <p class="seccion-sub">Join my club for closer moments.</p>
+      <a class="sala" data-link="myclub" href="#" target="_blank" rel="noopener">
+        <span class="sala-ico" aria-hidden="true">✦</span>
+        <span class="sala-txt"><b>MyClub</b><small>My fan club on Stripchat</small></span>
+        <span class="sala-flecha" aria-hidden="true">›</span>
+      </a>
+    </div>
 
-      <div class="profile__info">
-        <p class="eyebrow">Official Model Page • Interactive HD Room</p>
-        <h1 id="model-name" class="profile__name" data-bind="name">MavyStar</h1>
-        <p class="profile__tagline" data-bind="tagline"></p>
-
-        <!-- Etiquetas de estilo (se generan desde MODEL.tags) -->
-        <ul class="tags" id="model-tags" aria-label="Style tags"></ul>
-
-        <!-- Datos rápidos: idiomas y plataforma -->
-        <dl class="facts">
-          <div class="facts__item">
-            <dt>Languages</dt>
-            <dd data-bind="languages"></dd>
-          </div>
-          <div class="facts__item">
-            <dt>Platform</dt>
-            <dd>Stripchat (official room)</dd>
-          </div>
-        </dl>
-
-        <!-- Contenedor reservado para el widget OFICIAL de estado de Stripcash.
-             Está oculto hasta que se integre (ver instrucciones en script.js).
-             Nunca poner aquí un "LIVE" fijo: solo el estado real del widget. -->
-        <div id="status-widget" class="status-widget" hidden aria-live="polite"></div>
-
-        <a href="#" class="btn btn-primary btn-lg" data-affiliate-link>Visit Official Room on Stripchat →</a>
-        <p class="cta-note">Free to watch public shows. Opens stripchat.com in a new tab.</p>
+    <!-- ===== Apóyame: solo donaciones; los pedidos se hablan en Stripchat o Instagram ===== -->
+    <div class="bloque b-apoyo" id="apoyo">
+      <h2 class="seccion-tit">Support me</h2>
+      <p class="seccion-sub">Gifts and tips make my day ✦</p>
+      <div class="tarjeta">
+        <div class="fila-dato"><div><div class="dato-nombre">Bre-B key (Colombia)</div><div class="dato-valor" id="llave">@mavystar</div></div><button class="copiar" data-copiar="llave">Copy</button></div>
+        <div class="fila-dato"><div><div class="dato-nombre">PayPal</div><div class="dato-valor" id="paypal">@mavystar</div></div><button class="copiar" data-copiar="paypal">Copy</button></div>
+        <p class="nota">Requests? Message me on Stripchat or Instagram.</p>
       </div>
-    </section>
+    </div>
 
-    <!-- =================================================================
-         4. BIO
-         ================================================================= -->
-    <section class="section container" aria-labelledby="about-title">
-      <div class="card">
-        <h2 id="about-title" class="section__title">About Me</h2>
-        <p class="bio" data-bind="bio"></p>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         5. HORARIO
-         Se genera desde SCHEDULE (en UTC) y se muestra en ET, UTC y en la
-         hora local del visitante.
-         ================================================================= -->
-    <section class="section container" aria-labelledby="schedule-title">
-      <h2 id="schedule-title" class="section__title">Usual Streaming Schedule</h2>
-      <p class="section__lead">Times may vary. Your local time is calculated automatically.</p>
-      <div class="schedule" role="table" aria-label="Weekly schedule">
-        <div class="schedule__row schedule__row--head" role="row">
-          <span role="columnheader">Day</span>
-          <span role="columnheader">New York (ET)</span>
-          <span role="columnheader">UTC</span>
-          <span role="columnheader">Your time</span>
-        </div>
-        <div id="schedule-body"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         6. GALERÍA (3 fotos promocionales aprobadas por ella)
-         ================================================================= -->
-    <section class="section container" aria-labelledby="gallery-title">
-      <h2 id="gallery-title" class="section__title">Gallery</h2>
-      <div class="gallery">
-        <figure class="photo-frame" data-missing="assets/gallery-1.jpg">
-          <img src="assets/gallery-1.jpg" alt="" width="600" height="800" loading="lazy" data-model-photo>
-        </figure>
-        <figure class="photo-frame" data-missing="assets/gallery-2.jpg">
-          <img src="assets/gallery-2.jpg" alt="" width="600" height="800" loading="lazy" data-model-photo>
-        </figure>
-        <figure class="photo-frame" data-missing="assets/gallery-3.jpg">
-          <img src="assets/gallery-3.jpg" alt="" width="600" height="800" loading="lazy" data-model-photo>
-        </figure>
-      </div>
-      <a href="#" class="btn btn-primary btn-lg btn-center" data-affiliate-link>Visit Official Room on Stripchat →</a>
-    </section>
-
-    <!-- =================================================================
-         7. HOW IT WORKS (3 pasos)
-         ================================================================= -->
-    <section class="section container" aria-labelledby="how-title">
-      <h2 id="how-title" class="section__title">How It Works</h2>
-      <ol class="steps">
-        <li class="step card">
-          <span class="step__num">1</span>
-          <h3>Open her room</h3>
-          <p>Public shows are free to watch. A free account lets you chat. No credit card required.</p>
-        </li>
-        <li class="step card">
-          <span class="step__num">2</span>
-          <h3>Interactive live chat</h3>
-          <p>When she is online, chat with her in real time in HD.</p>
-        </li>
-        <li class="step card">
-          <span class="step__num">3</span>
-          <h3>Tips &amp; private shows</h3>
-          <p>Optional: Stripchat's token system lets you tip or request private sessions.</p>
-        </li>
-      </ol>
-    </section>
-  </main>
-
-  <!-- =================================================================
-       8. FOOTER (cumplimiento)
-       Sin aviso 2257: este sitio no produce contenido explícito ni custodia
-       registros. Solo +18, divulgación de afiliado y términos.
-       ================================================================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <p class="footer__adult"><strong>18+ Adults Only.</strong> This website is intended for adults of legal age in their jurisdiction.</p>
-      <p><strong>Affiliate Disclosure:</strong> This is a promotional page for <span data-bind="name">MavyStar</span>. Links on this page take you to her official room on Stripchat through an affiliate program, and we may earn a commission when you sign up or make purchases there. Stripchat is an independent third-party platform with its own terms and privacy policy.</p>
-      <nav class="footer__links" aria-label="Legal">
-        <button type="button" class="link-btn" data-open-dialog="privacy-dialog">Privacy Policy</button>
-        <span aria-hidden="true">•</span>
-        <button type="button" class="link-btn" data-open-dialog="terms-dialog">Terms of Use</button>
+    <!-- ===== Redes, otras salas (escondidas) y pie ===== -->
+    <div class="bloque b-pie">
+      <nav class="redes" aria-label="Social media">
+        <a class="red" data-link="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3c2.4 0 2.7 0 3.7.1 2.5.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.2 3.6-3.7 3.7-.9.1-1.2.1-3.7.1s-2.7 0-3.6-.1c-2.5-.1-3.6-1.3-3.7-3.7C4.6 14.7 4.6 14.4 4.6 12s0-2.7.1-3.6C4.8 5.9 5.9 4.8 8.4 4.7 9.3 4.6 9.6 4.6 12 4.6zm0-1.8c-2.5 0-2.8 0-3.7.1C4.9 1.4 3 3.3 2.9 6.6 2.8 7.5 2.8 7.8 2.8 10.3v3.4c0 2.5 0 2.8.1 3.7.1 3.3 2 5.2 5.4 5.4.9 0 1.2.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.2-2 5.4-5.4.1-.9.1-1.2.1-3.7v-3.4c0-2.5 0-2.8-.1-3.7-.1-3.3-2-5.2-5.4-5.4C14.8 1.2 14.5 1.2 12 1.2z"/></svg></a>
+        <a class="red" data-link="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a7.7 7.7 0 0 0 4.5 1.4V6.7a4.5 4.5 0 0 1-4.5-4.7z"/></svg></a>
+        <a class="red" data-link="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 2.5h3.1l-6.8 7.8 8 10.6h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 2.5h6.4l4.4 5.9 5.2-5.9zm-1.1 16.5h1.7L7.4 4.3H5.6z"/></svg></a>
       </nav>
-      <p class="footer__copy">© <span id="year"></span> MavyStar Official</p>
+      <!-- Otras salas: pequeño, al final y cerrado; hay que tocarlo para verlas.
+           Aquí va todo lo que NO es de Stripchat (incluido xFollow). -->
+      <details class="otras">
+        <summary>Other rooms</summary>
+        <a class="otra" data-link="chaturbate" href="#" target="_blank" rel="noopener">Chaturbate <span aria-hidden="true">↗</span></a>
+        <a class="otra" data-link="streamate"  href="#" target="_blank" rel="noopener">Streamate <span aria-hidden="true">↗</span></a>
+        <a class="otra" data-link="myfreecams" href="#" target="_blank" rel="noopener">MyFreeCams <span aria-hidden="true">↗</span></a>
+        <a class="otra" data-link="xfollow"    href="#" target="_blank" rel="noopener">xFollow <span aria-hidden="true">↗</span></a>
+      </details>
+      <p class="pie">✦ 22:28<small>Official page of MavyStar · 18+ only</small></p>
     </div>
-  </footer>
+  </aside>
 
-  <!-- Barra CTA fija en móvil (aparece al hacer scroll, ver script.js) -->
-  <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
-    <a href="#" class="btn btn-primary" data-affiliate-link tabindex="-1">Visit Official Room →</a>
+  <!-- Columna derecha (en computador). En celular se "deshace" igual que la izquierda -->
+  <div class="contenido">
+
+    <!-- ===== Video destacado: su video más querido, arriba de todo en el contenido ===== -->
+    <section class="bloque b-destacado" id="destacado">
+      <div class="destacado" id="destacado-caja">
+        <video id="destacado-video" muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload"></video>
+        <span class="marca-agua"></span>
+        <span class="dest-etq">✦ My most-loved video</span>
+        <button class="dest-play" id="destacado-play" aria-label="Play video">▶</button>
+        <button class="dest-sonido" id="destacado-sonido" aria-label="Turn sound on">🔇</button>
+        <a class="dest-cta" data-link="stripchat" href="#" target="_blank" rel="noopener">Smile with me live ✦</a>
+      </div>
+    </section>
+
+    <!-- ===== Eventos: los pinta el script desde CONFIG.eventos; si no hay, no aparece ===== -->
+    <section class="bloque b-eventos" id="eventos" hidden>
+      <h2 class="seccion-tit">Upcoming shows</h2>
+      <p class="seccion-sub">Save the date — I’ll be waiting for you ✦</p>
+      <div id="lista-eventos"></div>
+    </section>
+
+    <!-- ===== Sobre mí: datos reales de su perfil + lo que la hace distinta ===== -->
+    <section class="bloque b-sobre" id="sobre-mi">
+      <h2 class="seccion-tit">Hi, I’m Mavy ✦</h2>
+      <p class="sobre-intro">Born on the Caribbean coast, raised in Cali. Sunshine energy, a big laugh and salsa in my veins. In my room we talk, we play, we laugh — and you’re never just another user.</p>
+      <div class="datos">
+        <div class="dato"><b>21</b><span>years old</span></div>
+        <div class="dato"><b>🇨🇴</b><span>Colombia</span></div>
+        <div class="dato"><b>EN · ES</b><span>languages</span></div>
+        <div class="dato"><b>Latina</b><span>dark hair · brown eyes</span></div>
+      </div>
+      <div class="gustos"><span>💃 Dancing</span><span>🎭 Theatre</span><span>🎷 Jazz</span><span>📚 Comics</span><span>🧚 Fantasy</span><span>🪷 Mindfulness</span><span>🔥 BBQ</span></div>
+      <div class="opiniones">
+        <div class="nota-total"><b>4.9 ★</b><span>rated by my fans on Stripchat</span></div>
+        <blockquote>“The most friendly, bright, and vivacious girl to have a magical time with!”<cite>Stripchat user · Nov 2026</cite></blockquote>
+        <blockquote>“Eres un radio de sol… gracias por tu energía y tu forma de estar frente a la vida.”<cite>Stripchat user · Oct 2026</cite></blockquote>
+        <blockquote>“She’s so sensual and attentive. There’s no other woman like her on this site.”<cite>Stripchat user · Oct 2026</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- ===== Just me: fotos naturales de celular, sin producción (carrusel que se desliza de lado) ===== -->
+    <section class="bloque b-justme" id="justme">
+      <h2 class="seccion-tit">Just me ✦</h2>
+      <p class="seccion-sub">No studio, no filters. Me on a normal day.</p>
+      <div class="carrusel" id="carrusel-justme"></div>
+    </section>
+
+    <!-- ===== Catálogo (pestaña "Photos"): la página cambia de colores en cada sesión ===== -->
+    <section class="bloque b-fotos" id="fotos">
+      <h2 class="seccion-tit">See more of me</h2>
+      <p class="seccion-sub">Every shoot has its own colors. Scroll and watch the page change.</p>
+      <nav class="sesiones-bar" id="barra-sesiones" aria-label="Photo shoots"></nav>
+      <div id="catalogo"></div>
+    </section>
+
+    <!-- ===== After dark: más piel y sensualidad, NUNCA explícito. Borroso hasta que la persona lo pide.
+         Fuera de la feed principal para no tener problemas con anuncios ni con GitHub. ===== -->
+    <section class="bloque b-oscuro" id="oscuro" data-modo="noche">
+      <h3 class="oscuro-tit">After dark ✦</h3>
+      <p class="seccion-sub">A little more of me. Still classy.</p>
+      <div class="oscuro-caja bloqueado" id="oscuro-caja">
+        <div class="grid" id="oscuro-grid"></div>
+        <div class="oscuro-velo">
+          <p class="velo-tit">Exclusive gallery</p>
+          <p>Sun, sea and a little more skin.</p>
+          <button class="btn-oscuro" id="ver-oscuro">Enter ✦</button>
+        </div>
+      </div>
+    </section>
   </div>
+</main>
 
-  <!-- =================================================================
-       MODALES LEGALES (<dialog> nativo)
-       ================================================================= -->
-  <dialog id="privacy-dialog" class="legal-dialog" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">Privacy Policy</h2>
-    <p>This site does not ask for, collect or store personal information. It does not use cookies or analytics.</p>
-    <p>Your browser saves only your 18+ confirmation (session storage), which is deleted when you close the tab.</p>
-    <p>If you arrived from an ad, campaign parameters in the address bar (such as utm_source) are added to outbound links so we can tell which campaign brought you. They don't identify you personally.</p>
-    <p>Once you click through to Stripchat, Stripchat's own privacy policy applies.</p>
-    <form method="dialog"><button class="btn btn-ghost" type="submit">Close</button></form>
-  </dialog>
+<!-- ===== Pestañas estilo iOS (solo celular): saltan a cada parte sin tanto scroll ===== -->
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#inicio" data-sec="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 Q13 11 21.5 12 Q13 13 12 21.5 Q11 13 2.5 12 Q11 11 12 2.5Z"/></svg>Live</a>
+  <a href="#fotos" data-sec="fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v9.6l3.5-3.5 3 3 5-5 2.5 2.5V6H5zm3.5 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>Photos</a>
+  <a href="#club" data-sec="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Club</a>
+  <a href="#apoyo" data-sec="apoyo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.3 1 5 3 1.7-2 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>Support</a>
+</nav>
 
-  <dialog id="terms-dialog" class="legal-dialog" aria-labelledby="terms-title">
-    <h2 id="terms-title">Terms of Use</h2>
-    <p>By using this site you confirm you are at least 18 years old (or the age of majority where you live) and that viewing adult-oriented content is legal for you.</p>
-    <p>This page is for promotion only and hosts no live streams. All live content is provided by Stripchat under its own terms.</p>
-    <p>Schedules are shown for reference and may change without notice. All images are published with the model's permission and may not be copied or reused.</p>
-    <form method="dialog"><button class="btn btn-ghost" type="submit">Close</button></form>
-  </dialog>
+<!-- ===== Barra flotante de Stripchat (celular) ===== -->
+<div class="barra-sc" id="barra-sc" aria-hidden="true">
+  <img src="media/avatar.jpg" alt="">
+  <div class="txt"><b>MavyStar</b>My room on Stripchat</div>
+  <a data-link="stripchat" href="#" target="_blank" rel="noopener" tabindex="-1">Watch ✦</a>
+</div>
 
-  <script src="script.js" defer></script>
+<!-- ===== Galería exclusiva After dark (pantalla completa, desliza hacia abajo como Reels) ===== -->
+<div class="exclusivo" id="exclusivo" role="dialog" aria-modal="true" aria-label="After dark exclusive gallery">
+  <header class="ex-cab"><span class="ex-marca">After dark ✦</span><span class="ex-etq">Exclusive</span>
+    <button class="ex-boton" id="ex-sonido" aria-label="Turn sound on">🔇</button><button class="ex-boton" id="ex-cerrar" aria-label="Close">✕</button></header>
+  <!-- Catálogo exclusivo: lo primero que se ve al entrar; se elige qué foto o video abrir -->
+  <div class="ex-catalogo" id="ex-catalogo">
+    <p class="ex-intro">Only for you who came this far ✦</p>
+    <div class="ex-grid" id="ex-grid"></div>
+    <div class="ex-cierre" id="ex-cierre"></div>
+  </div>
+  <!-- Visor de una pieza (desliza o "Next" para pasar a la siguiente). Oculto hasta tocar algo del catálogo -->
+  <div class="ex-feed" id="ex-feed" hidden></div>
+</div>
+
+<!-- ===== Visor de momentos (historias a pantalla completa) ===== -->
+<div class="historia" id="historia" role="dialog" aria-modal="true" aria-label="My moments">
+  <div class="hist-barras" id="hist-barras"></div>
+  <video id="hist-video" playsinline muted preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+  <span class="marca-agua"></span>
+  <button class="hist-zona izq" id="hist-prev" aria-label="Previous moment"></button>
+  <button class="hist-zona der" id="hist-next" aria-label="Next moment"></button>
+  <button class="hist-play" id="hist-play" aria-label="Play" hidden>▶</button>
+  <button class="hist-sonido" id="hist-sonido" aria-label="Turn sound on">🔇</button>
+  <button class="hist-cerrar" id="hist-cerrar" aria-label="Close">✕</button>
+  <a class="hist-cta" data-link="stripchat" href="#" target="_blank" rel="noopener">✦ Come say hi live on Stripchat</a>
+</div>
+
+<!-- ===== Visor de foto ===== -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+  <button class="visor-cerrar" id="visor-cerrar" aria-label="Close">✕</button>
+  <div class="foto"><img id="visor-img" alt="" draggable="false"><span class="marca-agua"></span><span class="firma-foto">@MAVYSTAR ✦ 22:28</span></div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG: el único lugar donde se cambian los enlaces.
+   Por ahora son GENÉRICOS. Cuando estén los reales (con el enlace de
+   afiliado de Stripcash), se reemplazan aquí y toda la página se actualiza.
+   ===================================================================== */
+const CONFIG = {
+  links: {
+    // Enlaces OFICIALES de ella (todavía sin el enlace de afiliado de Stripcash; cuando exista, va en 'stripchat')
+    stripchat:  'https://stripchat.com/MavyStar',            // sala principal (Stripchat abre en el idioma de cada visitante)
+    myclub:     'https://my.club/MavyStar',                   // su club de fans (de Stripchat)
+    instagram:  'https://www.instagram.com/soyvaleriemorales/',   // su Instagram (sin el parámetro de rastreo del enlace compartido)
+    tiktok:     'https://www.tiktok.com/@soyvaleriemorales',
+    x:          '',   // todavía sin enlace: vacío = el ícono no se muestra
+    chaturbate: 'https://chaturbate.com/mavystar/',
+    myfreecams: 'https://share.myfreecams.com/MavyStar',
+    streamate:  'https://streamate.com/cam/MavyStar/',     // sin ?langchoice=es: cada visitante la ve en su idioma
+    xfollow:    'https://www.xxxfollow.com/es/mavystar'
+  },
+  /* Saludo con su voz al entrar. Cuando ella mande el audio: ruta del archivo (ej. 'audio/saludo.mp3').
+     Vacío = no se muestra nada. Suena al tocar "I'm 18 or older" (el iPhone exige un toque para el sonido). */
+  saludo: '',
+  /* Horario habitual de sus transmisiones, en hora de Colombia (UTC-5, sin cambio de horario).
+     La página lo muestra también en hora de Europa y en la hora de quien visita. */
+  horario: { inicio:'07:00', fin:'14:30' },
+  /* Eventos (EJEMPLOS para mostrarle a ella). Horas en UTC: 9 PM Colombia = 02:00 UTC del día siguiente.
+     inicio/fin: cuándo se muestra la tarjeta y la cuenta regresiva. ics: lo que se guarda en el calendario.
+     Cuando un evento termina, la tarjeta desaparece sola. */
+  eventos: [
+    { titulo:'Christmas Novenas', fecha:'Dec 16 – 24 · 9 PM (Colombia)',
+      desc:'Nine nights of Christmas in my room: games, wishes and a little surprise every night.',
+      inicio:'2026-12-17T02:00:00Z', fin:'2026-12-25T04:00:00Z',
+      ics:{ inicio:'20261217T020000Z', duracion:'PT2H', repetir:'FREQ=DAILY;COUNT=9' } },
+    { titulo:'Christmas Night Show', fecha:'Dec 25 · 9 PM (Colombia)',
+      desc:'My special Christmas show. Come unwrap your surprise ✦',
+      inicio:'2026-12-26T02:00:00Z', fin:'2026-12-26T05:00:00Z',
+      ics:{ inicio:'20261226T020000Z', duracion:'PT3H' } }
+  ],
+  // Último evento ya pasado: se muestra con su clip para que se vea cómo son sus shows especiales
+  eventoPasado: { titulo:'Halloween show 🎃', texto:'Did you miss it? Watch a moment', clip:'halloween' },
+  // Momentos (historias): qué clips salen arriba y con qué nombre
+  momentos: [ {clip:'hola', nombre:'Hi!'}, {clip:'azul', nombre:'Sunday'}, {clip:'flores', nombre:'Flowers'},
+              {clip:'cafe', nombre:'Editorial'}, {clip:'blanco', nombre:'Goddess'}, {clip:'halloween', nombre:'Halloween'} ],
+  // Videos de la galería exclusiva After dark (van primero, antes de las fotos)
+  exclusivoVideos: ['satin', 'playa'],
+  // A estos enlaces se les pasa el rastreo del anuncio (utm_*) y un subId, para saber qué anuncio trajo a cada persona
+  conRastreo: ['stripchat', 'myclub'],
+  parametroSubId: 'subId'
+};
+
+/* Datos del catálogo: sesiones y fotos (en esta prueba las fotos van incrustadas en el archivo) */
+const SESIONES = [{"id": "tropical", "nombre": "Tropical", "desc": "Beach, pool and flowers", "fotos": ["media/tropical-1.jpg", "media/tropical-2.jpg"]}, {"id": "dia", "nombre": "Day", "desc": "Natural light, soft looks", "fotos": ["media/dia-1.jpg", "media/dia-2.jpg", "media/dia-3.jpg", "media/dia-4.jpg"]}, {"id": "noche", "nombre": "Night", "desc": "Low light, intense eyes", "fotos": ["media/noche-1.jpg", "media/noche-2.jpg"]}, {"id": "fiesta", "nombre": "Disco party", "desc": "Neon, silver and balloons", "fotos": ["media/fiesta-1.jpg", "media/fiesta-2.jpg"]}, {"id": "editorial", "nombre": "Warm editorial", "desc": "Coffee, caramel and gold", "fotos": ["media/editorial-1.jpg", "media/editorial-2.jpg"]}];
+const OSCURO = ["media/exclusivo-1.jpg", "media/exclusivo-2.jpg", "media/exclusivo-3.jpg", "media/exclusivo-4.jpg", "media/exclusivo-5.jpg", "media/exclusivo-6.jpg", "media/exclusivo-7.jpg", "media/exclusivo-8.jpg"];
+const JUSTME = ["media/justme-1.jpg", "media/justme-2.jpg", "media/justme-3.jpg", "media/justme-4.jpg"];      // fotos naturales de celular
+const DESTACADO = {"video": "media/destacado.mp4", "poster": "media/destacado.jpg"};  // video viral de la piscina     // fotos de la capa After dark
+const CLIPS = {"halloween": {"video": "media/clip-halloween.mp4", "poster": "media/clip-halloween.jpg"}, "playa": {"video": "media/clip-playa.mp4", "poster": "media/clip-playa.jpg"}, "hola": {"video": "media/clip-hola.mp4", "poster": "media/clip-hola.jpg"}, "azul": {"video": "media/clip-azul.mp4", "poster": "media/clip-azul.jpg"}, "flores": {"video": "media/clip-flores.mp4", "poster": "media/clip-flores.jpg"}, "cafe": {"video": "media/clip-cafe.mp4", "poster": "media/clip-cafe.jpg"}, "blanco": {"video": "media/clip-blanco.mp4", "poster": "media/clip-blanco.jpg"}, "satin": {"video": "media/clip-satin.mp4", "poster": "media/clip-satin.jpg"}};       // videos cortos de ella: {nombre: {video, poster}}
+
+/* ---------- Enlaces: pone en cada <a data-link> su URL de CONFIG ----------
+   A Stripchat y MyClub les agrega los utm_* que traiga la visita y un subId
+   armado con ellos (ej.: juicyads_campana_anuncio). */
+(function ponerEnlaces(){
+  const visita = new URLSearchParams(location.search);
+  const utm = [...visita].filter(([k]) => k.startsWith('utm_'));
+  const subId = ['utm_source','utm_campaign','utm_content'].map(k => visita.get(k)).filter(Boolean).join('_').replace(/[^\w-]/g,'').slice(0,64);
+  document.querySelectorAll('a[data-link]').forEach(a => {
+    const base = CONFIG.links[a.dataset.link];
+    if (!base){ a.hidden = true; return; }      // enlace vacío en CONFIG: ese botón no aparece
+    const url = new URL(base);
+    if (CONFIG.conRastreo.includes(a.dataset.link)){
+      utm.forEach(([k,v]) => url.searchParams.set(k, v));
+      if (subId) url.searchParams.set(CONFIG.parametroSubId, subId);
+    }
+    a.href = url.toString();
+  });
+})();
+
+/* ---------- Aviso 18+: se pide una vez por sesión del navegador ---------- */
+const edad = document.getElementById('edad');
+function guardarEdad(){ try{ sessionStorage.setItem('mavystar_edad_ok','1'); }catch(e){} }
+function edadOk(){ try{ return sessionStorage.getItem('mavystar_edad_ok') === '1'; }catch(e){ return false; } }
+function cerrarEdad(){ edad.classList.add('oculto'); document.body.classList.remove('bloqueado'); }
+if (edadOk()) cerrarEdad(); else document.getElementById('edad-si').focus();
+/* ---------- Saludo con su voz ---------- */
+const botonSaludo = document.getElementById('saludo');
+const audioSaludo = CONFIG.saludo ? new Audio(CONFIG.saludo) : null;
+if (audioSaludo){
+  botonSaludo.hidden = false;
+  botonSaludo.onclick = () => { audioSaludo.currentTime = 0; audioSaludo.play().catch(() => {}); };
+}
+document.getElementById('edad-si').onclick = () => {
+  guardarEdad(); cerrarEdad();
+  if (audioSaludo) audioSaludo.play().catch(() => {});    // este toque permite que suene en el iPhone
+};
+document.getElementById('edad-no').onclick = () => { location.href = 'https://www.google.com/'; };
+
+/* ---------- Horario: Colombia, Europa y la hora de quien visita ----------
+   Sin API de Stripchat no sabemos si está en vivo de verdad; por eso NO se dice "LIVE NOW".
+   Solo se avisa que es su horario habitual. */
+function horaUTC(hhmm){ const [h,m] = hhmm.split(':').map(Number); const d = new Date(); d.setUTCHours(h + 5, m, 0, 0); return d; } // Colombia = UTC-5
+function formato(d, zona){ return d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:zona}); }
+const hIni = horaUTC(CONFIG.horario.inicio), hFin = horaUTC(CONFIG.horario.fin);
+document.getElementById('horario-txt').textContent = `Usually live ${formato(hIni,'America/Bogota')} – ${formato(hFin,'America/Bogota')} (Colombia)`;
+const zonaVisita = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+let lineaEu = `${formato(hIni,'Europe/Madrid')} – ${formato(hFin,'Europe/Madrid')} in Europe (Spain, France, Italy…)`;
+if (zonaVisita && !/^Europe\//.test(zonaVisita) && zonaVisita !== 'America/Bogota') lineaEu += ` · ${formato(hIni, zonaVisita)} – ${formato(hFin, zonaVisita)} your time`;
+document.getElementById('horario-eu').textContent = lineaEu;
+function enSuHorario(){
+  const ahora = new Date(), min = ahora.getUTCHours() * 60 + ahora.getUTCMinutes();
+  const a = hIni.getUTCHours() * 60 + hIni.getUTCMinutes(), b = hFin.getUTCHours() * 60 + hFin.getUTCMinutes();
+  return a <= b ? (min >= a && min < b) : (min >= a || min < b);
+}
+function revisarHorario(){
+  const si = enSuHorario();
+  document.getElementById('stripchat').classList.toggle('en-horario', si);
+  document.querySelector('#stripchat .sc-etq').textContent = si ? '● It’s my live time — come to me' : 'My main room';
+}
+revisarHorario(); setInterval(revisarHorario, 60000);
+
+/* ---------- Reproducir un video; si el navegador no lo deja solo, se muestra el botón ▶ ---------- */
+function reproducir(video, botonPlay){
+  const p = video.play();
+  if (botonPlay) botonPlay.hidden = true;
+  if (p && p.catch) p.catch(() => { if (botonPlay) botonPlay.hidden = false; });
+}
+function enlazarPlay(video, botonPlay){       // tocar ▶ reproduce; el video pausado vuelve a mostrar ▶
+  botonPlay.onclick = e => { e.stopPropagation(); reproducir(video, botonPlay); };
+  video.addEventListener('pause', () => { if (!video.ended) botonPlay.hidden = false; });
+  video.addEventListener('playing', () => botonPlay.hidden = true);
+}
+
+/* ---------- Ir a una parte de la página con desplazamiento suave ----------
+   Se calcula la posición y se usa window.scrollTo: funciona en cualquier navegador o vista previa. */
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function irA(id, margen){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const comportamiento = sinMovimiento ? 'auto' : 'smooth';
+  const lado = document.querySelector('.lado');
+  // En computador la columna izquierda es fija y se desplaza sola: se mueve ella, no la ventana
+  if (lado.contains(el) && getComputedStyle(lado).display !== 'contents'){
+    lado.scrollTo({top: el.offsetTop - lado.offsetTop - (margen || 0), behavior: comportamiento});
+    return;
+  }
+  const y = el.getBoundingClientRect().top + scrollY - (margen || 0);
+  scrollTo({top: Math.max(0, y), behavior: comportamiento});
+}
+
+/* ---------- Pinta el catálogo: un chip y una sección por sesión ---------- */
+const barra = document.getElementById('barra-sesiones');
+const catalogo = document.getElementById('catalogo');
+SESIONES.forEach(s => {
+  const chip = document.createElement('button');
+  chip.className = 'chip'; chip.textContent = s.nombre; chip.dataset.modo = s.id;
+  chip.onclick = () => irA('ses-' + s.id, 64);
+  barra.appendChild(chip);
+
+  const sec = document.createElement('section');
+  sec.className = 'sesion'; sec.id = 'ses-' + s.id; sec.dataset.modo = s.id;
+  const h = document.createElement('h3'); h.textContent = s.nombre;
+  const p = document.createElement('p');  p.textContent = s.desc;
+  const grid = document.createElement('div'); grid.className = 'grid';
+  // Columnas en computador: 4 fotos → 4 columnas (sin foto huérfana); si no, 3
+  grid.style.setProperty('--cols', s.fotos.length === 4 ? 4 : 3);
+  s.fotos.forEach((src, i) => {
+    // Cada foto es un botón (se puede abrir con teclado); por dentro solo elementos <span>/<img>
+    const f = document.createElement('button');
+    f.className = 'foto'; f.setAttribute('aria-label', `Open photo ${i+1} of the ${s.nombre} shoot`);
+    f.innerHTML = `<img alt="" draggable="false" loading="lazy"><span class="marca-agua"></span><span class="firma-foto">@MAVYSTAR ✦</span>`;
+    f.querySelector('img').src = src;
+    f.onclick = () => abrirVisor(src, s.nombre, f);
+    grid.appendChild(f);
+  });
+  sec.append(h, p, grid);
+  catalogo.appendChild(sec);
+});
+
+/* ---------- Momentos: círculos estilo historias debajo de Stripchat ---------- */
+const momentos = document.getElementById('momentos');
+CONFIG.momentos.forEach((m, i) => {
+  if (!CLIPS[m.clip]) return;
+  const b = document.createElement('button');
+  b.className = 'momento'; b.setAttribute('aria-label', 'Watch moment: ' + m.nombre);
+  b.innerHTML = '<span class="aro"><img alt="" draggable="false"></span>';
+  b.querySelector('img').src = CLIPS[m.clip].poster;
+  b.append(m.nombre);
+  b.onclick = () => abrirHistorias(CONFIG.momentos.map(x => x.clip), i);
+  momentos.appendChild(b);
+});
+
+/* ---------- Video destacado: arranca solo y sin sonido cuando se ve; la bocina activa el audio ---------- */
+const destVideo = document.getElementById('destacado-video');
+const destPlay = document.getElementById('destacado-play');
+const destSonido = document.getElementById('destacado-sonido');
+if (DESTACADO){
+  destVideo.poster = DESTACADO.poster; destVideo.src = DESTACADO.video;
+  enlazarPlay(destVideo, destPlay); destPlay.hidden = false;
+  new IntersectionObserver(([e]) => { e.isIntersecting ? reproducir(destVideo, destPlay) : destVideo.pause(); }, {threshold:.5}).observe(destVideo);
+  destSonido.onclick = () => {
+    destVideo.muted = !destVideo.muted;
+    destSonido.textContent = destVideo.muted ? '🔇' : '🔊';
+    destSonido.setAttribute('aria-label', destVideo.muted ? 'Turn sound on' : 'Mute');
+    if (destVideo.paused) reproducir(destVideo, destPlay);
+  };
+} else document.getElementById('destacado').hidden = true;
+
+/* ---------- Eventos: tarjeta con cuenta regresiva y botón para guardarlo en el calendario ---------- */
+const listaEventos = document.getElementById('lista-eventos');
+const eventosVigentes = CONFIG.eventos.filter(e => new Date(e.fin) > new Date());
+function textoCuenta(e){
+  const falta = new Date(e.inicio) - new Date();
+  if (falta <= 0) return 'Happening now ✦';
+  const d = Math.floor(falta / 864e5), h = Math.floor(falta % 864e5 / 36e5), m = Math.floor(falta % 36e5 / 6e4);
+  return 'Starts in ' + (d ? d + 'd ' : '') + h + 'h ' + (d ? '' : m + 'm');
+}
+function guardarEnCalendario(e){
+  // Archivo .ics: el celular lo abre con su app de calendario y deja la alarma lista
+  const lineas = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MavyStar//Events//EN','BEGIN:VEVENT',
+    'UID:' + e.ics.inicio + '@mavystar', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z',
+    'DTSTART:' + e.ics.inicio, 'DURATION:' + e.ics.duracion];
+  if (e.ics.repetir) lineas.push('RRULE:' + e.ics.repetir);
+  lineas.push('SUMMARY:MavyStar ✦ ' + e.titulo, 'DESCRIPTION:' + e.desc + ' ' + CONFIG.links.stripchat, 'URL:' + CONFIG.links.stripchat,
+    'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:MavyStar is going live soon ✦','END:VALARM','END:VEVENT','END:VCALENDAR');
+  const enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(new Blob([lineas.join('\r\n')], {type:'text/calendar'}));
+  enlace.download = 'mavystar-' + e.titulo.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.ics';
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 4000);
+}
+eventosVigentes.forEach(e => {
+  const t = document.createElement('article');
+  t.className = 'evento';
+  t.innerHTML = '<div class="ev-fecha"></div><div class="ev-tit"></div><p class="ev-desc"></p><div class="ev-pie"><span class="ev-cuenta"></span><button class="ev-btn">🔔 Remind me</button></div>';
+  t.querySelector('.ev-fecha').textContent = e.fecha;
+  t.querySelector('.ev-tit').textContent = e.titulo;
+  t.querySelector('.ev-desc').textContent = e.desc;
+  const cuenta = t.querySelector('.ev-cuenta');
+  cuenta.textContent = textoCuenta(e);
+  setInterval(() => cuenta.textContent = textoCuenta(e), 60000);
+  t.querySelector('.ev-btn').onclick = () => guardarEnCalendario(e);
+  listaEventos.appendChild(t);
+});
+if (CONFIG.eventoPasado && CLIPS[CONFIG.eventoPasado.clip]){
+  const ep = CONFIG.eventoPasado, b = document.createElement('button');
+  b.className = 'ev-pasado';
+  b.innerHTML = '<img alt="" draggable="false"><span><b></b><small></small></span>';
+  b.querySelector('img').src = CLIPS[ep.clip].poster;
+  b.querySelector('b').textContent = ep.titulo; b.querySelector('small').textContent = ep.texto + ' ▶';
+  b.onclick = () => abrirHistorias([ep.clip], 0);
+  listaEventos.appendChild(b);
+}
+document.getElementById('eventos').hidden = !listaEventos.children.length;
+
+/* ---------- After dark (contenido exclusivo) ----------
+   Regla: en la página SIEMPRE se ve borroso, también después de salir.
+   "Enter" abre un espacio aparte: primero un catálogo (cuadrícula) con todas las piezas;
+   al tocar una se abre en grande y se puede pasar a la siguiente. Cerrar devuelve a la página tapada. */
+const oscuroGrid = document.getElementById('oscuro-grid');
+const itemsOscuro = [];                                  // piezas exclusivas, en orden (la primera, la mejor)
+CONFIG.exclusivoVideos.forEach(n => { if (CLIPS[n]) itemsOscuro.push({tipo:'video', src:CLIPS[n].video, poster:CLIPS[n].poster}); });
+OSCURO.forEach(src => itemsOscuro.push({tipo:'foto', src}));
+
+// Adelanto en la página: borroso y sin poder tocarse
+itemsOscuro.slice(0, 3).forEach(it => {
+  const f = document.createElement('div'); f.className = 'foto';
+  f.innerHTML = '<img alt="" draggable="false">'; f.querySelector('img').src = it.poster || it.src;
+  oscuroGrid.appendChild(f);
+});
+oscuroGrid.style.setProperty('--cols', 3);
+
+const exclusivo = document.getElementById('exclusivo');
+const exCatalogo = document.getElementById('ex-catalogo');
+const exGrid = document.getElementById('ex-grid');
+const exFeed = document.getElementById('ex-feed');
+const exSonido = document.getElementById('ex-sonido');
+const exCerrar = document.getElementById('ex-cerrar');
+let exConSonido = false;
+const hrefStripchat = () => document.getElementById('stripchat').href;
+const hrefClub = () => document.querySelector('a[data-link="myclub"]').href;
+function botonCta(clase, texto, href){
+  const a = document.createElement('a'); a.className = 'ex-cta ' + clase; a.textContent = texto; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function botonApoyo(){
+  const b = document.createElement('button'); b.className = 'ex-cta suave'; b.textContent = 'Support me ♡';
+  b.onclick = () => { cerrarExclusivo(); setTimeout(() => irA('apoyo', 10), 50); };
+  return b;
+}
+
+// 1) Catálogo: cuadrícula de todas las piezas
+itemsOscuro.forEach((it, i) => {
+  const f = document.createElement('button'); f.className = 'foto'; f.setAttribute('aria-label', 'Open exclusive ' + (it.tipo === 'video' ? 'video' : 'photo') + ' ' + (i+1));
+  f.innerHTML = '<img alt="" draggable="false"><span class="marca-agua"></span>' + (it.tipo === 'video' ? '<span class="play">▶</span>' : '') + '<span class="firma-foto">@MAVYSTAR ✦</span>';
+  f.querySelector('img').src = it.poster || it.src;
+  f.onclick = () => abrirPieza(i);
+  exGrid.appendChild(f);
+});
+const exCierre = document.getElementById('ex-cierre');
+exCierre.innerHTML = '<h3>Want more of me? ✦</h3><p>The rest is live, just you and me.</p>';
+exCierre.append(botonCta('principal', 'Watch me live on Stripchat', hrefStripchat()), botonCta('suave', 'Join MyClub', hrefClub()), botonApoyo());
+
+// 2) Visor de piezas: una por pantalla, con ▶, "Next" y llamado al terminar cada video
+function llamadoFin(){
+  const c = document.createElement('div'); c.className = 'ex-fin';
+  c.innerHTML = '<p>Want to see more of me? ✦</p>';
+  c.appendChild(botonCta('principal', 'Come to my room on Stripchat', hrefStripchat()));
+  return c;
+}
+itemsOscuro.forEach((it, i) => {
+  const sec = document.createElement('section'); sec.className = 'ex-item';
+  if (it.tipo === 'video'){
+    const v = document.createElement('video');
+    v.src = it.src; v.poster = it.poster; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nodownload');
+    const fin = llamadoFin();
+    const play = document.createElement('button'); play.className = 'ex-play'; play.textContent = '▶'; play.setAttribute('aria-label', 'Play video');
+    v.addEventListener('ended', () => fin.classList.add('visible'));
+    v.addEventListener('play', () => fin.classList.remove('visible'));
+    enlazarPlay(v, play);
+    sec.onclick = e => { if (e.target === sec) v.paused ? reproducir(v, play) : v.pause(); };   // tocar = pausa / sigue
+    sec.append(v, fin, play);
+  } else {
+    // Fondo borroso de la misma foto + la foto completa encima (sin recortes ni zoom)
+    const fondo = document.createElement('img'); fondo.className = 'ex-fondo'; fondo.alt = ''; fondo.src = it.src;
+    const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.src = it.src;
+    sec.append(fondo, img);
+  }
+  sec.insertAdjacentHTML('beforeend', '<span class="marca-agua"></span><span class="firma-foto">@MAVYSTAR ✦</span>');
+  const sig = document.createElement('button'); sig.className = 'ex-sig'; sig.textContent = 'Next ↓';
+  sig.onclick = e => { e.stopPropagation(); exFeed.scrollTo({top: sec.offsetTop + sec.offsetHeight, behavior: sinMovimiento ? 'auto' : 'smooth'}); };
+  sec.appendChild(sig);
+  exFeed.appendChild(sec);
+});
+// Última pantalla del visor: el gancho hacia Stripchat, MyClub y Apóyame
+const final = document.createElement('section'); final.className = 'ex-item ex-final';
+final.innerHTML = '<div><img alt=""><h3>That’s all… for now ✦</h3><p>The rest is live, just you and me.</p></div>';
+final.querySelector('img').src = document.querySelector('.avatar').src;
+final.firstChild.append(botonCta('principal', 'Watch me live on Stripchat', hrefStripchat()), botonCta('suave', 'Join MyClub', hrefClub()), botonApoyo());
+exFeed.appendChild(final);
+
+// Solo se reproduce el video que está en pantalla
+const observaVideos = new IntersectionObserver(entradas => entradas.forEach(e => {
+  const v = e.target.querySelector('video'); if (!v) return;
+  if (e.isIntersecting && !exFeed.hidden){ v.muted = !exConSonido; v.currentTime = 0; reproducir(v, e.target.querySelector('.ex-play')); } else v.pause();
+}), {root: exFeed, threshold: .6});
+exFeed.querySelectorAll('.ex-item').forEach(x => observaVideos.observe(x));
+
+let origenEx = null;
+function pausarTodo(){ exFeed.querySelectorAll('video').forEach(v => v.pause()); }
+function abrirExclusivo(){                       // entra al espacio exclusivo: siempre empieza en el catálogo
+  origenEx = document.activeElement;
+  exFeed.hidden = true; exCatalogo.hidden = false; exCatalogo.scrollTop = 0;
+  exCerrar.setAttribute('aria-label', 'Close');
+  exclusivo.classList.add('abierta'); document.body.classList.add('bloqueado');
+  exCerrar.focus();
+}
+function abrirPieza(i){                          // del catálogo a la pieza elegida, en grande
+  exCatalogo.hidden = true; exFeed.hidden = false;
+  exCerrar.textContent = '‹'; exCerrar.setAttribute('aria-label', 'Back to gallery');
+  const destino = exFeed.children[i];
+  exFeed.scrollTop = destino.offsetTop;
+  const v = destino.querySelector('video');
+  if (v){ v.muted = !exConSonido; v.currentTime = 0; reproducir(v, destino.querySelector('.ex-play')); }
+}
+function volverCatalogo(){
+  pausarTodo(); exFeed.hidden = true; exCatalogo.hidden = false;
+  exCerrar.textContent = '✕'; exCerrar.setAttribute('aria-label', 'Close');
+}
+function cerrarExclusivo(){                      // sale del todo: la página vuelve a mostrar el adelanto borroso
+  if (!exclusivo.classList.contains('abierta')) return;
+  pausarTodo(); volverCatalogo();
+  exclusivo.classList.remove('abierta'); document.body.classList.remove('bloqueado');
+  if (origenEx) origenEx.focus({preventScroll:true});
+}
+document.getElementById('ver-oscuro').onclick = abrirExclusivo;
+exCerrar.onclick = () => exFeed.hidden ? cerrarExclusivo() : volverCatalogo();   // ✕ cierra; ‹ vuelve al catálogo
+exSonido.onclick = () => {
+  exConSonido = !exConSonido;
+  exFeed.querySelectorAll('video').forEach(v => v.muted = !exConSonido);
+  exSonido.textContent = exConSonido ? '🔊' : '🔇';
+  exSonido.setAttribute('aria-label', exConSonido ? 'Mute' : 'Turn sound on');
+};
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !exclusivo.classList.contains('abierta')) return;
+  exFeed.hidden ? cerrarExclusivo() : volverCatalogo();
+});
+exclusivo.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- Just me: tarjetas del carrusel; al tocar se abren en grande con marca de agua ---------- */
+const carrusel = document.getElementById('carrusel-justme');
+JUSTME.forEach((src, i) => {
+  const f = document.createElement('button'); f.className = 'foto'; f.setAttribute('aria-label', 'Open natural photo ' + (i+1));
+  f.innerHTML = '<img alt="" draggable="false" loading="lazy"><span class="marca-agua"></span><span class="firma-foto">@MAVYSTAR ✦</span>';
+  f.querySelector('img').src = src;
+  f.onclick = () => abrirVisor(src, 'Just me', f);
+  carrusel.appendChild(f);
+});
+if (!JUSTME.length) document.getElementById('justme').hidden = true;
+
+/* ---------- Modos: la página toma los colores de la sesión que está en pantalla ---------- */
+const raiz = document.documentElement;
+const metaColor = document.querySelector('meta[name="theme-color"]');
+const COLOR_BARRA = {tropical:'#FFF1E3', dia:'#FBEFF3', noche:'#0B0B12', fiesta:'#120331', editorial:'#F5EDE4'};
+const chips = [...barra.querySelectorAll('.chip')];
+function ponerModo(modo){
+  if (raiz.dataset.modo === modo && chips.some(c => c.classList.contains('activo'))) return;
+  raiz.dataset.modo = modo;
+  metaColor.setAttribute('content', COLOR_BARRA[modo] || COLOR_BARRA.tropical);   // barra de estado del iPhone
+  chips.forEach(c => {
+    const activo = c.dataset.modo === modo;
+    c.classList.toggle('activo', activo);
+    if (activo) barra.scrollTo({left: c.offsetLeft - 20, behavior:'smooth'});      // trae el chip activo a la vista
+  });
+}
+const secciones = [...document.querySelectorAll('.sesion, #oscuro')];   // After dark se ve en modo Noche
+/* Manda la última sesión cuyo inicio ya pasó una línea a 150 px del borde de arriba
+   (justo debajo de la barra de sesiones). Arriba del catálogo: Tropical (la cara principal). */
+function revisarModo(){
+  const linea = Math.min(150, innerHeight * 0.45);
+  let modo = 'tropical';
+  for (const sec of secciones){ if (sec.getBoundingClientRect().top <= linea) modo = sec.dataset.modo; }
+  ponerModo(modo);
+}
+
+/* ---------- Pestañas: se ilumina la parte de la página que se está viendo ---------- */
+const tabs = [...document.querySelectorAll('#tabbar a')];
+/* Al tocar una pestaña se respeta esa elección mientras la página se desliza hasta allá
+   (Club y Support quedan cerca del final y no siempre alcanzan la línea de detección). */
+let tabElegida = null, tiempoTab = 0;
+tabs.forEach(t => t.addEventListener('click', ev => {
+  ev.preventDefault();                       // el #ancla no funciona en algunas vistas previas (WhatsApp, Archivos, chat)
+  irA(t.dataset.sec, 10);
+  tabElegida = t.dataset.sec; tiempoTab = Date.now();
+  tabs.forEach(x => x.classList.toggle('activo', x === t));
+}));
+function revisarTab(){
+  if (tabElegida && Date.now() - tiempoTab < 1500) return;      // aún se está deslizando hacia la pestaña tocada
+  if (tabElegida){                                              // ya llegó: se mantiene mientras su sección siga a la vista
+    const r = document.getElementById(tabElegida).getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) return;
+    tabElegida = null;
+  }
+  let actual = 'inicio';
+  // El orden visual en celular es inicio → fotos → club → apoyo: gana la última que ya pasó el 35 % de la pantalla
+  for (const t of tabs){
+    if (document.getElementById(t.dataset.sec).getBoundingClientRect().top <= innerHeight * 0.35) actual = t.dataset.sec;
+  }
+  // Al llegar al final de la página se marca la última pestaña aunque su título no alcance esa línea
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) actual = tabs[tabs.length - 1].dataset.sec;
+  tabs.forEach(t => t.classList.toggle('activo', t.dataset.sec === actual));
+}
+
+/* Un solo manejador de scroll, una vez por cuadro, para las dos revisiones */
+let pendiente = false;
+function alMoverse(){
+  if (pendiente) return;
+  pendiente = true;
+  requestAnimationFrame(() => { pendiente = false; revisarModo(); revisarTab(); });
+}
+addEventListener('scroll', alMoverse, {passive:true});
+addEventListener('resize', alMoverse);
+revisarModo(); revisarTab();
+
+/* ---------- Barra flotante de Stripchat: visible cuando la tarjeta grande ya pasó hacia arriba ---------- */
+const barraSc = document.getElementById('barra-sc');
+const enlaceBarra = barraSc.querySelector('a');
+new IntersectionObserver(([e]) => {
+  const visible = !e.isIntersecting && e.boundingClientRect.top < 0;
+  barraSc.classList.toggle('visible', visible);
+  barraSc.setAttribute('aria-hidden', visible ? 'false' : 'true');
+  enlaceBarra.tabIndex = visible ? 0 : -1;
+}).observe(document.getElementById('stripchat'));
+
+/* ---------- Copiar llave Bre-B / PayPal ---------- */
+document.querySelectorAll('.copiar').forEach(b => b.onclick = async () => {
+  const texto = document.getElementById(b.dataset.copiar).textContent.trim();
+  try { await navigator.clipboard.writeText(texto); b.textContent = 'Copied ✓'; }
+  catch(e){ b.textContent = 'Hold to copy'; }          // sin permiso de portapapeles: que lo copie a mano
+  setTimeout(() => b.textContent = 'Copy', 1800);
+});
+
+/* ---------- Visor de foto: bloquea el scroll de fondo y devuelve el foco al cerrar ---------- */
+const visor = document.getElementById('visor');
+const visorImg = document.getElementById('visor-img');
+const visorCerrar = document.getElementById('visor-cerrar');
+let origenVisor = null;
+function abrirVisor(src, nombre, boton){
+  origenVisor = boton;
+  visorImg.src = src; visorImg.alt = 'MavyStar, ' + nombre + ' shoot';
+  visor.classList.add('abierto'); document.body.classList.add('bloqueado');
+  visorCerrar.focus();
+}
+function cerrarVisor(){
+  if (!visor.classList.contains('abierto')) return;
+  visor.classList.remove('abierto'); document.body.classList.remove('bloqueado');
+  if (origenVisor) origenVisor.focus({preventScroll:true});
+}
+visorCerrar.onclick = cerrarVisor;
+visor.onclick = e => { if (e.target === visor) cerrarVisor(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarVisor(); });
+
+/* ---------- Visor de momentos (historias) ----------
+   Arranca sin sonido (los navegadores lo exigen); la bocina lo activa y se recuerda para los siguientes.
+   Toque a la derecha = siguiente, a la izquierda = anterior. Al terminar el último, se cierra. */
+const historia = document.getElementById('historia');
+const histVideo = document.getElementById('hist-video');
+const histBarras = document.getElementById('hist-barras');
+const histSonido = document.getElementById('hist-sonido');
+const histPlay = document.getElementById('hist-play');
+enlazarPlay(histVideo, histPlay);
+let listaHist = [], posHist = 0, conSonido = false, origenHist = null;
+function pintarBarras(){
+  histBarras.innerHTML = listaHist.map(() => '<i><b></b></i>').join('');
+}
+function mostrarHistoria(i){
+  posHist = i;
+  const c = CLIPS[listaHist[i]];
+  histVideo.poster = c.poster; histVideo.src = c.video; histVideo.muted = !conSonido;
+  reproducir(histVideo, histPlay);
+  [...histBarras.children].forEach((barra, k) => barra.firstChild.style.width = k < i ? '100%' : '0');
+}
+function abrirHistorias(lista, i){
+  origenHist = document.activeElement;
+  listaHist = lista; pintarBarras();
+  historia.classList.add('abierta'); document.body.classList.add('bloqueado');
+  mostrarHistoria(i); histSonido.focus();
+}
+function cerrarHistorias(){
+  if (!historia.classList.contains('abierta')) return;
+  histVideo.pause(); histVideo.removeAttribute('src'); histVideo.load();
+  historia.classList.remove('abierta'); document.body.classList.remove('bloqueado');
+  if (origenHist) origenHist.focus({preventScroll:true});
+}
+histVideo.addEventListener('timeupdate', () => {
+  const barra = histBarras.children[posHist];
+  if (barra && histVideo.duration) barra.firstChild.style.width = (histVideo.currentTime / histVideo.duration * 100) + '%';
+});
+histVideo.addEventListener('ended', () => posHist < listaHist.length - 1 ? mostrarHistoria(posHist + 1) : cerrarHistorias());
+document.getElementById('hist-next').onclick = () => posHist < listaHist.length - 1 ? mostrarHistoria(posHist + 1) : cerrarHistorias();
+document.getElementById('hist-prev').onclick = () => mostrarHistoria(Math.max(0, posHist - 1));
+document.getElementById('hist-cerrar').onclick = cerrarHistorias;
+histSonido.onclick = () => {
+  conSonido = !conSonido; histVideo.muted = !conSonido;
+  histSonido.textContent = conSonido ? '🔊' : '🔇';
+  histSonido.setAttribute('aria-label', conSonido ? 'Mute' : 'Turn sound on');
+};
+document.addEventListener('keydown', e => {
+  if (!historia.classList.contains('abierta')) return;
+  if (e.key === 'Escape') cerrarHistorias();
+  if (e.key === 'ArrowRight') document.getElementById('hist-next').click();
+  if (e.key === 'ArrowLeft') document.getElementById('hist-prev').click();
+});
+historia.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- Protección básica: sin clic derecho ni arrastre sobre las fotos.
+   (Las capturas de pantalla no se pueden bloquear desde una página web.) ---------- */
+// Sin menú de clic derecho ni "mantener presionado" en ninguna foto o video, y sin arrastrarlos
+const zonasProtegidas = '.foto, .destacado, .historia, .exclusivo, .carrusel, video, img';
+document.addEventListener('contextmenu', e => { if (e.target.closest(zonasProtegidas)) e.preventDefault(); });
+document.addEventListener('dragstart',   e => { if (e.target.closest(zonasProtegidas)) e.preventDefault(); });
+
+// Velo: tapa todo cuando la página pierde el foco o se oculta (recortes en computador, vista de apps del celular)
+const veloProteccion = document.getElementById('velo-proteccion');
+let veloTiempo = null;
+function taparPor(ms){
+  veloProteccion.classList.add('activo');
+  clearTimeout(veloTiempo);
+  if (ms) veloTiempo = setTimeout(() => veloProteccion.classList.remove('activo'), ms);
+}
+function destapar(){ clearTimeout(veloTiempo); veloProteccion.classList.remove('activo'); }
+addEventListener('blur', () => taparPor(0));
+addEventListener('focus', destapar);
+document.addEventListener('visibilitychange', () => document.hidden ? taparPor(0) : destapar());
+
+// Teclado en computador: tecla de captura, atajos de captura de Mac/Windows, guardar, imprimir y ver código
+document.addEventListener('keydown', e => {
+  const k = (e.key || '').toLowerCase();
+  const captura = k === 'printscreen' || (e.metaKey && e.shiftKey && ['3','4','5','s'].includes(k)) || (e.ctrlKey && e.shiftKey && k === 's');
+  if (captura){ taparPor(1500); if (navigator.clipboard) navigator.clipboard.writeText('MavyStar ✦ stripchat.com/MavyStar').catch(() => {}); }
+  if ((e.ctrlKey || e.metaKey) && ['s','p','u'].includes(k)){ e.preventDefault(); taparPor(800); }
+});
+document.addEventListener('keyup', e => { if ((e.key || '').toLowerCase() === 'printscreen'){ taparPor(1500); if (navigator.clipboard) navigator.clipboard.writeText('MavyStar ✦ stripchat.com/MavyStar').catch(() => {}); } });
+</script>
 </body>
 </html>
